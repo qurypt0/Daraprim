@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DARAPRIM | Pricing Terminal</title>
+<style>
+:root {
+  --bg:#090b0f;
+  --panel:#11151c;
+  --panel2:#171c25;
+  --border:#272e39;
+  --text:#f0f2f5;
+  --muted:#87909e;
+  --red:#e34b55;
+  --green:#38c995;
+  --blue:#66a8ff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  padding:30px 20px;
+}
+main {max-width:1150px;margin:auto}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  padding-bottom:20px;
+  margin-bottom:25px;
+}
+.logo {
+  font-size:13px;
+  letter-spacing:3px;
+  font-weight:800;
+}
+.logo span {color:var(--red)}
+.tag {
+  font-size:10px;
+  color:var(--green);
+  border:1px solid #28694f;
+  padding:7px 10px;
+  border-radius:5px;
+  letter-spacing:1px;
+}
+h1 {font-size:30px;margin:0 0 7px}
+.subtitle {color:var(--muted);font-size:13px}
+.section-label {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:15px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin:22px 0;
+}
+.card,.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+.card {padding:19px}
+.card small {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:.5px;
+}
+.metric {
+  font-size:27px;
+  font-weight:700;
+  margin-top:12px;
+  letter-spacing:-1px;
+}
+.red {color:var(--red)}
+.green {color:var(--green)}
+.blue {color:var(--blue)}
+.panel {padding:23px;margin-bottom:16px}
+.price-layout {
+  display:grid;
+  grid-template-columns:1fr 190px;
+  gap:25px;
+  align-items:center;
+}
+.price {
+  font-size:48px;
+  font-weight:800;
+  letter-spacing:-2px;
+  margin:10px 0;
+}
+.bottle {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:18px;
+  text-align:center;
+}
+.bottle strong {
+  display:block;
+  font-size:25px;
+  margin-top:8px;
+}
+input[type=range] {
+  width:100%;
+  accent-color:var(--red);
+  cursor:pointer;
+  margin:24px 0 10px;
+}
+.range-labels {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:11px;
+}
+.quick {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+button {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:9px 13px;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:12px;
+}
+button:hover {
+  border-color:var(--red);
+  color:var(--red);
+}
+canvas {
+  display:block;
+  width:100%;
+  height:390px;
+}
+.chart-legend {
+  display:flex;
+  gap:22px;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:12px;
+}
+.dot {
+  display:inline-block;
+  width:8px;height:8px;
+  border-radius:50%;
+  margin-right:6px;
+}
+.insight {
+  background:#211419;
+  border:1px solid #57272d;
+  padding:16px;
+  border-radius:8px;
+  color:#e6b6b9;
+  font-size:13px;
+  line-height:1.7;
+  margin-top:17px;
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+}
+th {
+  text-align:left;
+  color:var(--muted);
+  padding:12px 8px;
+  border-bottom:1px solid var(--border);
+}
+td {
+  padding:13px 8px;
+  border-bottom:1px solid var(--border);
+}
+tr:last-child td {border:0}
+.highlight {color:var(--red);font-weight:bold}
+.note {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-top:15px;
+}
+@media(max-width:750px) {
+  .grid {grid-template-columns:repeat(2,1fr)}
+  .price-layout {grid-template-columns:1fr}
+  .price {font-size:38px}
+  header {align-items:flex-start;gap:10px}
+  canvas {height:300px}
+}
+@media(max-width:450px) {
+  .grid {grid-template-columns:1fr 1fr}
+  .metric {font-size:21px}
+  .panel {padding:15px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="logo">PHARMA<span>ECON</span> / 2015</div>
+  <div class="tag">PRICING SIMULATION</div>
+</header>
+
+<h1>DARAPRIM <span style="color:var(--red)">/</span> Market Pricing</h1>
+<div class="subtitle">
+  Turing Pharmaceuticals | US Market | Pyrimethamine 25mg
+</div>
+
+<div class="grid">
+  <div class="card">
+    <small>PRICE PER PILL</small>
+    <div class="metric red" id="metricPrice">$13.50</div>
+  </div>
+  <div class="card">
+    <small>ANNUAL GROSS REVENUE</small>
+    <div class="metric green" id="metricRevenue">$486K</div>
+  </div>
+  <div class="card">
+    <small>ANNUAL PILLS SOLD</small>
+    <div class="metric" id="metricVolume">36,000</div>
+  </div>
+  <div class="card">
+    <small>ESTIMATED PATIENTS SERVED</small>
+    <div class="metric blue" id="metricPatients">2,182</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="section-label">01 / Your pricing decision</div>
+  <div class="price-layout">
+    <div>
+      <div class="subtitle">Select your selling price per pill (USD)</div>
+      <div class="price red" id="priceDisplay">$13.50</div>
+      <input id="priceSlider" type="range"
+        min="13.5" max="750" step="0.5" value="13.5">
+      <div class="range-labels">
+        <span>$13.50 / Original price</span>
+        <span>$750 / Turing price</span>
+      </div>
+      <div class="quick">
+        <button onclick="setPrice(13.5)">Original $13.50</button>
+        <button onclick="setPrice(100)">$100</button>
+        <button onclick="setPrice(250)">$250</button>
+        <button onclick="setPrice(500)">$500</button>
+        <button onclick="setPrice(750)">Turing $750</button>
+      </div>
+    </div>
+    <div class="bottle">
+      <div class="subtitle">100-PILL BOTTLE</div>
+      <strong id="bottlePrice">$1,350</strong>
+      <div class="subtitle">USD per bottle</div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="section-label">02 / Consumer and financial impact</div>
+  <div class="grid">
+    <div class="card">
+      <small>REVENUE CHANGE</small>
+      <div class="metric green" id="revenueChange">0%</div>
+    </div>
+    <div class="card">
+      <small>VOLUME CHANGE</small>
+      <div class="metric red" id="volumeChange">0%</div>
+    </div>
+    <div class="card">
+      <small>PATIENTS PRICED OUT*</small>
+      <div class="metric red" id="pricedOut">0</div>
+    </div>
+    <div class="card">
+      <small>COMMERCIAL ACCESS REMAINING</small>
+      <div class="metric blue" id="access">100%</div>
+    </div>
+  </div>
+  <div class="insight" id="insight">
+    You are maintaining the original $13.50 price.
+    All 36,000 modeled annual pills remain in the commercial market.
+  </div>
+  <div class="note">
+    *Estimated reduction in commercial patient equivalents relative
+    to the original baseline. This is not a verified count of people
+    denied treatment. Patient assistance programs and hospital
+    purchasing decisions are not separately modeled.
+  </div>
+</div>
+
+<div class="panel">
+  <div class="section-label">03 / Demand curve</div>
+  <canvas id="chart" width="1050" height="440"></canvas>
+  <div class="chart-legend">
+    <span><i class="dot" style="background:var(--blue)"></i>Inelastic demand</span>
+    <span><i class="dot" style="background:var(--red)"></i>Selected price</span>
+  </div>
+  <div class="note">
+    Constant-elasticity demand model. The curve passes through
+    both supplied historical commercial-volume observations:
+    36,000 pills at $13.50 and 24,000 pills at $750.
+  </div>
+</div>
+
+<div class="panel">
+  <div class="section-label">04 / Historical comparison</div>
+  <table>
+    <thead>
+      <tr>
+        <th>YEAR / COMPANY</th>
+        <th>PRICE / PILL</th>
+        <th>ANNUAL VOLUME</th>
+        <th>GROSS REVENUE</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2010 / CorePharma</td>
+        <td>$1.00</td>
+        <td>37–40K</td>
+        <td>~$37–40K</td>
+      </tr>
+      <tr>
+        <td>2015 / Impax</td>
+        <td>$13.50</td>
+        <td>36,000</td>
+        <td>$486K</td>
+      </tr>
+      <tr>
+        <td>2015 / Turing</td>
+        <td class="highlight">$750.00</td>
+        <td>24,000</td>
+        <td class="highlight">$18M</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="note">
+    Historical revenue figures are approximate gross-revenue
+    calculations based on the supplied annualized commercial volumes,
+    not net income or net sales.
+  </div>
+</div>
+
+<div class="panel">
+  <div class="section-label">05 / Model assumptions</div>
+  <div class="note">
+    Demand equation: Q = 36,000 × (P / 13.50)^ε
+
+    <br><br>
+    Arc elasticity between historical endpoints: approximately -0.207.
+
+    <br><br>
+    Patient equivalents: annual pills sold ÷ 16.5 pills per patient.
+
+    <br><br>
+    Revenue: price per pill × annual commercial pills sold.
+
+    <br><br>
+    The simulation assumes a fixed demand relationship and does
+    not account for production costs, Medicaid rebates, hospital
+    discounts, free medication, or patient assistance programs.
+  </div>
+</div>
+
+</main>
+
+<script>
+const P0 = 13.5;
+const Q0 = 36000;
+const P1 = 750;
+const Q1 = 24000;
+const PILLS_PER_PATIENT = 16.5;
+
+// Calibrate the demand function to the two observations.
+const elasticity =
+  Math.log(Q1/Q0) / Math.log(P1/P0);
+
+const slider = document.getElementById("priceSlider");
+const canvas = document.getElementById("chart");
+const ctx = canvas.getContext("2d");
+
+function demand(price) {
+  return Q0 * Math.pow(price/P0, elasticity);
+}
+
+function money(n) {
+  return "$" + n.toLocaleString("en-US", {
+    maximumFractionDigits: 0
+  });
+}
+
+function compact(n) {
+  if(n >= 1000000)
+    return "$" + (n/1000000).toFixed(2) + "M";
+  if(n >= 1000)
+    return "$" + (n/1000).toFixed(1) + "K";
+  return money(n);
+}
+
+function setPrice(p) {
+  slider.value = p;
+  update();
+}
+
+function update() {
+  const price = Number(slider.value);
+  const volume = demand(price);
+  const revenue = price * volume;
+
+  const baselineRevenue = P0 * Q0;
+  const baselinePatients = Q0 / PILLS_PER_PATIENT;
+
+  const patients = volume / PILLS_PER_PATIENT;
+  const pricedOut = baselinePatients - patients;
+
+  const revenuePct =
+    (revenue/baselineRevenue - 1)*100;
+
+  const volumePct =
+    (volume/Q0 - 1)*100;
+
+  const accessPct = volume/Q0*100;
+
+  document.getElementById("priceDisplay").textContent =
+    money(price) + (Number.isInteger(price) ? ".00" : "");
+
+  document.getElementById("bottlePrice").textContent =
+    money(price*100);
+
+  document.getElementById("metricPrice").textContent =
+    "$" + price.toFixed(2);
+
+  document.getElementById("metricRevenue").textContent =
+    compact(revenue);
+
+  document.getElementById("metricVolume").textContent =
+    Math.round(volume).toLocaleString();
+
+  document.getElementById("metricPatients").textContent =
+    Math.round(patients).toLocaleString();
+
+  document.getElementById("revenueChange").textContent =
+    (revenuePct >= 0 ? "+" : "") +
+    revenuePct.toFixed(1) + "%";
+
+  document.getElementById("volumeChange").textContent =
+    volumePct.toFixed(1) + "%";
+
+  document.getElementById("pricedOut").textContent =
+    Math.round(Math.max(0,pricedOut)).toLocaleString();
+
+  document.getElementById("access").textContent =
+    accessPct.toFixed(1) + "%";
+
+  const insight = document.getElementById("insight");
+
+  if(price === P0) {
+    insight.textContent =
+      "You maintained the original $13.50 price. " +
+      "Annual gross revenue is approximately $486,000.";
+  } else {
+    insight.textContent =
+      "At " + money(price) + " per pill, annual gross revenue " +
+      "is " + compact(revenue) + ". You generate " +
+      Math.round(revenuePct) + "% more revenue than the original " +
+      "price, while modeled commercial patient equivalents " +
+      "decline by " + Math.round(pricedOut) + ".";
+  }
+
+  draw(price);
+}
+
+function draw(selectedPrice) {
+  const w = canvas.width;
+  const h = canvas.height;
+
+  const left = 80, right = 30, top = 35, bottom = 60;
+  const plotW = w-left-right;
+  const plotH = h-top-bottom;
+
+  const X = q => left + q/40000*plotW;
+  const Y = p => top + (800-p)/800*plotH;
+
+  ctx.clearRect(0,0,w,h);
+
+  ctx.font = "12px Arial";
+  ctx.fillStyle = "#87909e";
+  ctx.strokeStyle = "#272e39";
+  ctx.lineWidth = 1;
+
+  // Grid
+  for(let q=0;q<=40000;q+=5000) {
+    ctx.beginPath();
+    ctx.moveTo(X(q),top);
+    ctx.lineTo(X(q),h-bottom);
+    ctx.stroke();
+
+    ctx.fillText((q/1000)+"K",X(q)-12,h-bottom+22);
+  }
+
+  for(let p=0;p<=800;p+=100) {
+    ctx.beginPath();
+    ctx.moveTo(left,Y(p));
+    ctx.lineTo(w-right,Y(p));
+    ctx.stroke();
+
+    ctx.fillText("$"+p,25,Y(p)+4);
+  }
+
+  // Axes
+  ctx.strokeStyle = "#6b7481";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(left,top);
+  ctx.lineTo(left,h-bottom);
+  ctx.lineTo(w-right,h-bottom);
+  ctx.stroke();
+
+  // Demand curve
+  ctx.strokeStyle = "#66a8ff";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+
+  for(let i=0;i<=300;i++) {
+    const price = 800*i/300;
+    const q = demand(price);
+
+    if(i===0) ctx.moveTo(X(q),Y(price));
+    else ctx.lineTo(X(q),Y(price));
+  }
+  ctx.stroke();
+
+  // Historical observations
+  function point(p,q,label) {
+    ctx.fillStyle = "#66a8ff";
+    ctx.beginPath();
+    ctx.arc(X(q),Y(p),5,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.fillStyle = "#aab5c5";
+    ctx.font = "12px Arial";
+    ctx.fillText(label,X(q)+10,Y(p)-10);
+  }
+
+  point(13.5,36000,"Impax: $13.50");
+  point(750,24000,"Turing: $750");
+
+  // Selected price
+  const q = demand(selectedPrice);
+
+  ctx.setLineDash([6,6]);
+  ctx.strokeStyle = "#e34b55";
+  ctx.lineWidth = 2;
+
+  ctx.beginPath();
+  ctx.moveTo(left,Y(selectedPrice));
+  ctx.lineTo(X(q),Y(selectedPrice));
+  ctx.lineTo(X(q),h-bottom);
+  ctx.stroke();
+
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = "#e34b55";
+  ctx.beginPath();
+  ctx.arc(X(q),Y(selectedPrice),7,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.font = "bold 13px Arial";
+  ctx.fillText("YOUR PRICE",left+8,Y(selectedPrice)-12);
+
+  ctx.fillStyle = "#87909e";
+  ctx.font = "12px Arial";
+  ctx.fillText("Annual commercial pills sold",w/2-75,h-12);
+
+  ctx.save();
+  ctx.translate(18,h/2);
+  ctx.rotate(-Math.PI/2);
+  ctx.fillText("Price per pill (USD)",0,0);
+  ctx.restore();
+}
+
+slider.addEventListener("input",update);
+window.addEventListener("resize",update);
+update();
+</script>
+</body>
+</html>
