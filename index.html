@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,7 +47,7 @@ body {
   line-height: 1.5;
 }
 
-button, input {
+button, input, a {
   font: inherit;
 }
 
@@ -357,6 +356,10 @@ input[type="range"]:disabled::-webkit-slider-thumb {
 }
 
 .primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   padding: 12px 22px;
   border-radius: 999px;
   border: 1px solid rgba(52, 211, 153, 0.45);
@@ -548,6 +551,17 @@ tr:last-child td {
   font-weight: 600;
 }
 
+/* Next Activity Transition Card */
+.next-activity-card {
+  border-color: var(--emerald-border);
+  background-color: rgba(16, 185, 129, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
 /* Reset Row */
 .reset-wrap {
   display: flex;
@@ -609,7 +623,8 @@ tr:last-child td {
 }
 
 @media (max-width: 480px) {
-  .action-row .primary-btn {
+  .action-row .primary-btn,
+  .next-activity-card .primary-btn {
     width: 100%;
     text-align: center;
   }
@@ -798,6 +813,15 @@ tr:last-child td {
       <p class="footnote">Historical revenue figures are approximate gross-revenue calculations based on supplied annualized commercial volumes, not net income or net sales.</p>
     </section>
 
+    <!-- Link to Activity 2 (activity2.html) -->
+    <section class="glass-card next-activity-card" aria-labelledby="next-act-heading">
+      <div>
+        <h2 class="card-title" id="next-act-heading">Continue to Activity 2</h2>
+        <p class="card-subtitle" style="margin-top: 4px;">Generic rivals want to produce affordable alternatives. Decide whether to comply with the Competition Act or defend your monopoly.</p>
+      </div>
+      <a href="activity2.html" class="primary-btn">Activity 2 →</a>
+    </section>
+
     <div class="reset-wrap">
       <button type="button" class="reset-btn" onclick="resetSimulation()">Reset Simulation</button>
     </div>
@@ -955,7 +979,6 @@ function drawChart(pricePoint) {
   ctx.clearRect(0, 0, width, height);
   ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
 
-  // Gridlines
   ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
   ctx.lineWidth = 1;
   ctx.fillStyle = "#71717a";
@@ -980,12 +1003,10 @@ function drawChart(pricePoint) {
     ctx.fillText("$" + p, left - 10, y + 4);
   }
 
-  // Axis title
   ctx.textAlign = "center";
   ctx.fillStyle = "#a1a1aa";
   ctx.fillText("Annual commercial pills sold", left + plotW / 2, height - 6);
 
-  // Demand Curve
   ctx.strokeStyle = "#93c5fd";
   ctx.lineWidth = 2.5;
   ctx.lineCap = "round";
@@ -999,7 +1020,6 @@ function drawChart(pricePoint) {
   }
   ctx.stroke();
 
-  // Reference Historical Points
   function drawRefPoint(p, q, label, offsetX, offsetY) {
     const x = toX(q);
     const y = toY(p);
@@ -1017,7 +1037,6 @@ function drawChart(pricePoint) {
   drawRefPoint(13.5, 36000, "Impax ($13.50)", -10, -8);
   drawRefPoint(750, 24000, "Turing ($750)", 10, 4);
 
-  // Selected Price Crosshair & Marker
   const qSelected = demand(pricePoint);
   const sx = toX(qSelected);
   const sy = toY(pricePoint);
@@ -1091,5 +1110,3 @@ updatePriceDisplay();
 </script>
 </body>
 </html>
-
-```
