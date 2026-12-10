@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111214">
+<title>Daraprim — Activity 2: Competition Act</title>
+<style>
+:root {
+  --bg: #111214;
+  --glass: rgba(255, 255, 255, 0.045);
+  --glass-elevated: rgba(255, 255, 255, 0.072);
+  --glass-inset: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.11);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --specular: rgba(255, 255, 255, 0.18);
+  --text: #f5f5f7;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #71717a;
+  --emerald: #10b981;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+  --emerald-border: rgba(16, 185, 129, 0.34);
+  --mint: #34d399;
+  --red: #f87171;
+  --red-soft: rgba(248, 113, 113, 0.14);
+  --red-border: rgba(248, 113, 113, 0.36);
+  --blue: #93c5fd;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 52px 24px 88px;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+button, input, a {
+  font: inherit;
+}
+
+main {
+  width: min(920px, 100%);
+  margin: 0 auto;
+}
+
+/* Header */
+.hero {
+  margin-bottom: 36px;
+}
+
+.hero-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--text);
+}
+
+h1 span {
+  color: var(--mint);
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--glass);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 0 var(--specular);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+a.meta-pill:hover {
+  background-color: var(--glass-elevated);
+  color: var(--text);
+}
+
+.hero-copy {
+  margin: 0;
+  max-width: 680px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* Liquid Glass Cards */
+.glass-card {
+  position: relative;
+  margin-bottom: 20px;
+  padding: 30px;
+  border-radius: 26px;
+  background-color: var(--glass);
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 0 var(--specular),
+    0 20px 44px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+}
+
+.card-header {
+  margin-bottom: 24px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.card-subtitle {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 660px;
+}
+
+/* Strategy Options */
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.choice-card {
+  text-align: left;
+  padding: 24px;
+  border-radius: 20px;
+  background-color: var(--glass-inset);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.choice-card:hover:not(:disabled) {
+  background-color: var(--glass-elevated);
+  transform: translateY(-2px);
+}
+
+.choice-card.selected-comply {
+  background-color: var(--emerald-soft);
+  border-color: var(--emerald-border);
+}
+
+.choice-card.selected-monopoly {
+  background-color: var(--red-soft);
+  border-color: var(--red-border);
+}
+
+.choice-card:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.choice-card.selected-comply:disabled,
+.choice-card.selected-monopoly:disabled {
+  opacity: 1;
+}
+
+.choice-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.tag-mint {
+  background-color: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  color: var(--mint);
+}
+
+.tag-red {
+  background-color: var(--red-soft);
+  border: 1px solid var(--red-border);
+  color: var(--red);
+}
+
+.choice-title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.choice-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.action-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.action-note {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.primary-btn {
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  background-color: var(--emerald);
+  color: #062118;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.35), 0 6px 20px rgba(16, 185, 129, 0.22);
+  transition: all 0.18s ease;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background-color: var(--mint);
+  transform: translateY(-1px);
+}
+
+.primary-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.primary-btn.committed {
+  background-color: var(--emerald-soft);
+  border-color: var(--emerald-border);
+  color: var(--mint);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+.danger-btn {
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--red-border);
+  background-color: var(--red-soft);
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.danger-btn:hover:not(:disabled) {
+  background-color: rgba(248, 113, 113, 0.24);
+  transform: translateY(-1px);
+}
+
+.danger-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Results */
+.results {
+  display: none;
+}
+
+.results.visible {
+  display: block;
+  animation: fadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metric-tile {
+  padding: 18px 16px;
+  border-radius: 18px;
+  background-color: var(--glass-inset);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.metric-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.metric-val {
+  margin-top: 12px;
+  font-size: clamp(20px, 2.6vw, 26px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.val-mint { color: var(--mint); }
+.val-red { color: var(--red); }
+.val-blue { color: var(--blue); }
+
+/* Passage of Time Bar */
+.time-bar {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background-color: var(--glass-inset);
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.year-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mint);
+  margin-bottom: 3px;
+}
+
+.year-event {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.insight-box {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background-color: var(--glass-inset);
+  border: 1px solid var(--border-subtle);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.insight-box.collapsed {
+  border-color: var(--red-border);
+  background-color: rgba(248, 113, 113, 0.08);
+}
+
+/* Oligopoly Price Slider */
+.oligo-controls {
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background-color: var(--glass-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.oligo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid var(--mint);
+  cursor: pointer;
+}
+
+.oligo-bounds {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* Demand Chart */
+.chart-container {
+  width: 100%;
+  border-radius: 18px;
+  padding: 14px 10px 8px;
+  background-color: var(--glass-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 320px;
+}
+
+.legend-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* Reset Row */
+.reset-wrap {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.reset-btn {
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--glass);
+  box-shadow: inset 0 1px 0 0 var(--specular);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.reset-btn:hover {
+  background-color: var(--glass-elevated);
+  color: var(--text);
+}
+
+@media (max-width: 760px) {
+  body { padding: 36px 16px 64px; }
+  .glass-card { padding: 22px 20px; border-radius: 22px; }
+  .choice-grid { grid-template-columns: 1fr; }
+  .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  canvas { height: 270px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="hero-top">
+      <h1>Daraprim<span>.</span></h1>
+      <a href="index.html" class="meta-pill">← Back to Activity 1</a>
+    </div>
+    <p class="hero-copy">Activity 2 · Competition Act Simulation. Rival manufacturers want to produce affordable pyrimethamine alternatives. Choose whether to lift distribution restrictions and enter an oligopoly, or keep blocking rivals to protect your monopoly.</p>
+  </header>
+
+  <section class="glass-card" aria-labelledby="strategy-heading">
+    <div class="card-header">
+      <h2 class="card-title" id="strategy-heading">Your Competition Act decision</h2>
+      <p class="card-subtitle">Select your regulatory strategy. Observe how market share, gross revenue, and legal exposure evolve over time.</p>
+    </div>
+
+    <div class="choice-grid">
+      <button type="button" class="choice-card" id="cardComply" onclick="pickStrategy('comply')">
+        <span class="choice-tag tag-mint">Comply with Competition Act</span>
+        <h3 class="choice-title">Lift Restrictions &amp; Allow Generic Entry</h3>
+        <p class="choice-desc">End exclusive distribution agreements, allow generic rivals to obtain samples, and compete legally in an oligopoly with a kinked demand curve.</p>
+      </button>
+
+      <button type="button" class="choice-card" id="cardMonopoly" onclick="pickStrategy('monopoly')">
+        <span class="choice-tag tag-red">Defend Illegal Monopoly</span>
+        <h3 class="choice-title">Keep Restrictions &amp; Block Rivals</h3>
+        <p class="choice-desc">Maintain closed distribution and exclusive supplier contracts to block cheap alternatives and protect your $750 price—risking antitrust prosecution.</p>
+      </button>
+    </div>
+
+    <div class="action-row">
+      <div class="action-note" id="strategyNote">Select an option above to commit your decision.</div>
+      <button type="button" class="primary-btn" id="lockBtn" disabled onclick="commitDecision()">Lock In Strategy</button>
+    </div>
+  </section>
+
+  <div id="results" class="results">
+    <section class="glass-card">
+      <div class="card-header">
+        <h2 class="card-title">Market share, revenue &amp; regulatory outcome</h2>
+        <p class="card-subtitle">Use the Passage of Time button below to advance year by year.</p>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-tile">
+          <div class="metric-label">Market share</div>
+          <div class="metric-val val-blue" id="mShare">100.0%</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label">Annual gross revenue</div>
+          <div class="metric-val val-mint" id="mRev">$18.00M</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label">Antitrust fines</div>
+          <div class="metric-val val-red" id="mFines">$0</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label">Company &amp; CEO status</div>
+          <div class="metric-val" id="mStatus" style="font-size: 18px;">Active</div>
+        </div>
+      </div>
+
+      <div class="time-bar">
+        <div>
+          <div class="year-label" id="yearLabel">YEAR 1 (2016)</div>
+          <div class="year-event" id="yearEvent">Initial market response after your decision.</div>
+        </div>
+        <button type="button" class="danger-btn" id="timeBtn" onclick="advanceTime()">Passage of Time (+1 Year) →</button>
+      </div>
+
+      <div class="insight-box" id="insightBox"></div>
+    </section>
+
+    <section class="glass-card">
+      <div class="card-header">
+        <h2 class="card-title" id="chartTitle">Oligopoly Kinked Demand Curve</h2>
+        <p class="card-subtitle" id="chartSub">Elastic above the kink (rivals hold price); inelastic below the kink (rivals match cuts).</p>
+      </div>
+
+      <div class="oligo-controls" id="oligoControls" style="display: none;">
+        <div class="oligo-top">
+          <span>Adjust Turing Oligopoly Price (Kink at $180.00)</span>
+          <strong id="oligoPriceText" style="color: var(--mint);">$180.00</strong>
+        </div>
+        <input type="range" id="oligoSlider" min="40" max="400" step="5" value="180" oninput="onOligoSlider()">
+        <div class="oligo-bounds">
+          <span>$40 (Rivals match price cuts — Inelastic)</span>
+          <span>$180 (Kink)</span>
+          <span>$400 (Rivals ignore hikes — Elastic)</span>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="chart" role="img" aria-label="Demand curve visualization"></canvas>
+      </div>
+      <div class="legend-row" id="legendRow"></div>
+    </section>
+
+    <div class="reset-wrap">
+      <button type="button" class="reset-btn" onclick="resetActivity()">Reset Activity 2</button>
+    </div>
+  </div>
+</main>
+
+<script>
+let strategy = null;
+let committed = false;
+let year = 1;
+let oligoPrice = 180;
+
+const canvas = document.getElementById("chart");
+const ctx = canvas.getContext("2d");
+
+function pickStrategy(choice) {
+  if (committed) return;
+  strategy = choice;
+  document.getElementById("cardComply").classList.toggle("selected-comply", choice === "comply");
+  document.getElementById("cardMonopoly").classList.toggle("selected-monopoly", choice === "monopoly");
+  document.getElementById("strategyNote").textContent = choice === "comply"
+    ? "Selected: Lift restrictions and compete in a legal oligopoly."
+    : "Selected: Maintain closed distribution and keep your illegal monopoly.";
+  document.getElementById("lockBtn").disabled = false;
+}
+
+function commitDecision() {
+  if (!strategy || committed) return;
+  committed = true;
+  year = 1;
+
+  document.getElementById("cardComply").disabled = true;
+  document.getElementById("cardMonopoly").disabled = true;
+  const lockBtn = document.getElementById("lockBtn");
+  lockBtn.disabled = true;
+  lockBtn.textContent = "Strategy Locked ✓";
+  lockBtn.classList.add("committed");
+
+  const results = document.getElementById("results");
+  results.classList.add("visible");
+
+  updateView();
+  requestAnimationFrame(() => {
+    drawChart();
+    results.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
+function advanceTime() {
+  if (year >= 5) return;
+  year++;
+  updateView();
+  drawChart();
+}
+
+function onOligoSlider() {
+  oligoPrice = Number(document.getElementById("oligoSlider").value);
+  document.getElementById("oligoPriceText").textContent = "$" + oligoPrice.toFixed(2);
+  updateView();
+  drawChart();
+}
+
+function kinkedDemand(p) {
+  // Kink at P = $180, Q = 15,500 pills
+  if (p >= 180) {
+    return Math.max(1500, 15500 - (p - 180) * 62);
+  } else {
+    return 15500 + (180 - p) * 28;
+  }
+}
+
+function updateView() {
+  const mShare = document.getElementById("mShare");
+  const mRev = document.getElementById("mRev");
+  const mFines = document.getElementById("mFines");
+  const mStatus = document.getElementById("mStatus");
+  const yearLabel = document.getElementById("yearLabel");
+  const yearEvent = document.getElementById("yearEvent");
+  const insightBox = document.getElementById("insightBox");
+  const timeBtn = document.getElementById("timeBtn");
+  const oligoControls = document.getElementById("oligoControls");
+
+  yearLabel.textContent = "YEAR " + year + " (" + (2015 + year) + ")";
+  insightBox.classList.remove("collapsed");
+
+  if (strategy === "comply") {
+    oligoControls.style.display = "block";
+    document.getElementById("chartTitle").textContent = "Oligopoly Kinked Demand Curve";
+    document.getElementById("chartSub").textContent = "Elastic above $180 (rivals hold price); inelastic below $180 (rivals match cuts).";
+
+    const q = kinkedDemand(oligoPrice);
+    const share = Math.min(85, Math.max(8, (q / 35000) * 100));
+    const rev = (oligoPrice * q) / 1000000;
+
+    mShare.textContent = share.toFixed(1) + "%";
+    mRev.textContent = "$" + rev.toFixed(2) + "M";
+    mFines.textContent = "$0";
+    mStatus.textContent = "Compliant · Active";
+    mStatus.className = "metric-val val-mint";
+
+    if (year < 5) {
+      yearEvent.textContent = "Generic rivals share the market. Prices stabilize around the $180 oligopoly kink.";
+    } else {
+      yearEvent.textContent = "Year 5: Company remains profitable, legal, and operating in a stable oligopoly.";
+      timeBtn.disabled = true;
+      timeBtn.textContent = "5-Year Horizon Complete";
+    }
+
+    insightBox.textContent = "By complying with the Competition Act, Turing gives up its 100% monopoly and enters a kinked-demand oligopoly. Raising price above $180 causes steep market-share loss because rivals refuse to follow, while cutting price below $180 forces rivals to match cuts—resulting in price rigidity, broader patient access, and sustainable legal profits.";
+
+    document.getElementById("legendRow").innerHTML =
+      '<span class="legend-item"><span class="legend-swatch" style="background-color: #93c5fd;"></span>Kinked Demand Curve</span>' +
+      '<span class="legend-item"><span class="legend-swatch" style="background-color: #34d399;"></span>Selected Oligopoly Price</span>';
+  } else {
+    oligoControls.style.display = "none";
+    document.getElementById("chartTitle").textContent = "Illegal Monopoly Trajectory";
+    document.getElementById("chartSub").textContent = "High short-term revenue followed by antitrust enforcement, bankruptcy, and a permanent industry ban.";
+
+    if (year === 1) {
+      mShare.textContent = "100.0%";
+      mRev.textContent = "$18.00M";
+      mFines.textContent = "$0";
+      mStatus.textContent = "Active Monopoly";
+      mStatus.className = "metric-val val-mint";
+      yearEvent.textContent = "Closed distribution blocks generic entry. Revenue remains strong at $18.0M.";
+      insightBox.textContent = "In Year 1, blocking rivals keeps your market share at 100% and revenue strong at $18.0M. Click 'Passage of Time (+1 Year)' to see the long-run consequences.";
+    } else if (year === 2) {
+      mShare.textContent = "100.0%";
+      mRev.textContent = "$18.00M";
+      mFines.textContent = "$3.20M";
+      mStatus.textContent = "Under Investigation";
+      mStatus.className = "metric-val val-blue";
+      yearEvent.textContent = "Antitrust regulators launch a formal investigation into your exclusionary contracts.";
+      insightBox.textContent = "Revenue stays high at $18.0M, but legal defense costs begin accumulating as regulators subpoena your closed-distribution agreements.";
+    } else if (year === 3) {
+      mShare.textContent = "95.0%";
+      mRev.textContent = "$16.50M";
+      mFines.textContent = "$18.00M";
+      mStatus.textContent = "Court Ruling: Guilty";
+      mStatus.className = "metric-val val-red";
+      yearEvent.textContent = "Federal court rules your distribution blocks constitute an illegal monopoly.";
+      insightBox.textContent = "Courts strike down your anti-competitive barriers. Legal penalties now equal an entire year of gross revenue.";
+    } else if (year === 4) {
+      mShare.textContent = "40.0%";
+      mRev.textContent = "$3.90M";
+      mFines.textContent = "$64.60M";
+      mStatus.textContent = "Fined & Insolvent";
+      mStatus.className = "metric-val val-red";
+      yearEvent.textContent = "Court orders $64.6M in fines as low-cost generic competitors flood the market.";
+      insightBox.classList.add("collapsed");
+      insightBox.textContent = "With exclusive contracts voided, generic alternatives enter at low prices while a $64.6M disgorgement penalty wipes out company reserves.";
+    } else {
+      mShare.textContent = "0.0%";
+      mRev.textContent = "$0.00M";
+      mFines.textContent = "$64.60M";
+      mStatus.textContent = "BANKRUPT · PERMABANNED";
+      mStatus.className = "metric-val val-red";
+      yearEvent.textContent = "Company goes under in bankruptcy; you receive a permanent lifetime ban from pharmaceuticals.";
+      insightBox.classList.add("collapsed");
+      insightBox.textContent = "FINAL OUTCOME: Maintaining an illegal monopoly fails in the long run. The firm goes bankrupt under $64.6M in antitrust fines, and you are permanently banned from the pharmaceutical industry for life.";
+      timeBtn.disabled = true;
+      timeBtn.textContent = "Company Shut Down & Permabanned";
+    }
+
+    document.getElementById("legendRow").innerHTML =
+      '<span class="legend-item"><span class="legend-swatch" style="background-color: #f87171;"></span>Monopoly Demand Curve</span>' +
+      '<span class="legend-item"><span class="legend-swatch" style="background-color: #34d399;"></span>Current Operating Position</span>';
+  }
+}
+
+function drawChart() {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const width = Math.max(300, Math.floor(rect.width));
+  const height = Math.max(240, Math.floor(rect.height));
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const left = 56, right = 24, top = 22, bottom = 44;
+  const plotW = width - left - right, plotH = height - top - bottom;
+  const toX = q => left + (q / 40000) * plotW;
+  const toY = p => top + ((800 - p) / 800) * plotH;
+
+  ctx.clearRect(0, 0, width, height);
+  ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
+  ctx.lineWidth = 1;
+  ctx.fillStyle = "#71717a";
+
+  for (let q = 0; q <= 40000; q += 10000) {
+    const x = toX(q);
+    ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, height - bottom); ctx.stroke();
+    ctx.textAlign = "center"; ctx.fillText((q / 1000) + "K", x, height - bottom + 18);
+  }
+
+  for (let p = 0; p <= 800; p += 200) {
+    const y = toY(p);
+    ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(width - right, y); ctx.stroke();
+    ctx.textAlign = "right"; ctx.fillText("$" + p, left - 10, y + 4);
+  }
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#a1a1aa";
+  ctx.fillText("Turing Annual Pills Sold", left + plotW / 2, height - 6);
+
+  if (strategy === "comply") {
+    ctx.strokeStyle = "#93c5fd";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(toX(kinkedDemand(400)), toY(400));
+    ctx.lineTo(toX(15500), toY(180));
+    ctx.lineTo(toX(kinkedDemand(40)), toY(40));
+    ctx.stroke();
+
+    const kx = toX(15500), ky = toY(180);
+    ctx.fillStyle = "#93c5fd";
+    ctx.beginPath(); ctx.arc(kx, ky, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#a1a1aa";
+    ctx.textAlign = "left";
+    ctx.fillText("Kink ($180)", kx + 10, ky - 6);
+
+    const curQ = kinkedDemand(oligoPrice);
+    const sx = toX(curQ), sy = toY(oligoPrice);
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = "rgba(52, 211, 153, 0.5)";
+    ctx.beginPath(); ctx.moveTo(left, sy); ctx.lineTo(sx, sy); ctx.lineTo(sx, height - bottom); ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = "#34d399";
+    ctx.beginPath(); ctx.arc(sx, sy, 6, 0, Math.PI * 2); ctx.fill();
+  } else {
+    const elasticity = Math.log(24000 / 36000) / Math.log(750 / 13.5);
+    ctx.strokeStyle = year >= 5 ? "#71717a" : "#f87171";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let i = 0; i <= 200; i++) {
+      const p = 13.5 + ((750 - 13.5) * i) / 200;
+      const q = 36000 * Math.pow(p / 13.5, elasticity);
+      if (i === 0) ctx.moveTo(toX(q), toY(p));
+      else ctx.lineTo(toX(q), toY(p));
+    }
+    ctx.stroke();
+
+    const activeQ = year >= 5 ? 0 : (year === 4 ? 11500 : 24000);
+    const activeP = year >= 5 ? 0 : (year === 4 ? 340 : 750);
+    const sx = toX(activeQ), sy = toY(activeP);
+
+    ctx.fillStyle = year >= 5 ? "#f87171" : "#34d399";
+    ctx.beginPath(); ctx.arc(sx, sy, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.textAlign = "left";
+    ctx.fillText(year >= 5 ? "SHUT DOWN (0 Pills)" : "Monopoly ($" + activeP + ")", sx + 10, Math.max(top + 14, sy - 6));
+  }
+}
+
+function resetActivity() {
+  strategy = null;
+  committed = false;
+  year = 1;
+  oligoPrice = 180;
+
+  document.getElementById("oligoSlider").value = 180;
+  document.getElementById("oligoPriceText").textContent = "$180.00";
+
+  const cardC = document.getElementById("cardComply");
+  const cardM = document.getElementById("cardMonopoly");
+  cardC.disabled = false;
+  cardM.disabled = false;
+  cardC.classList.remove("selected-comply");
+  cardM.classList.remove("selected-monopoly");
+
+  const lockBtn = document.getElementById("lockBtn");
+  lockBtn.disabled = true;
+  lockBtn.textContent = "Lock In Strategy";
+  lockBtn.classList.remove("committed");
+
+  document.getElementById("strategyNote").textContent = "Select an option above to commit your decision.";
+
+  const timeBtn = document.getElementById("timeBtn");
+  timeBtn.disabled = false;
+  timeBtn.textContent = "Passage of Time (+1 Year) →";
+
+  document.getElementById("results").classList.remove("visible");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+window.addEventListener("resize", () => {
+  if (committed) drawChart();
+});
+</script>
+</body>
+</html>
