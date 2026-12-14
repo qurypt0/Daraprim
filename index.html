@@ -3,25 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111214">
+<meta name="theme-color" content="#0d0e11">
 <title>Daraprim — Pricing Simulation</title>
 <style>
 :root {
-  --bg: #111214;
+  --bg: #0d0e11;
   --glass: rgba(255, 255, 255, 0.045);
-  --glass-elevated: rgba(255, 255, 255, 0.072);
+  --glass-elevated: rgba(255, 255, 255, 0.08);
   --glass-inset: rgba(255, 255, 255, 0.03);
-  --border: rgba(255, 255, 255, 0.11);
+  --border: rgba(255, 255, 255, 0.12);
   --border-subtle: rgba(255, 255, 255, 0.07);
-  --specular: rgba(255, 255, 255, 0.18);
+  --specular: rgba(255, 255, 255, 0.2);
   --text: #f5f5f7;
   --text-secondary: #a1a1aa;
   --text-tertiary: #71717a;
   --emerald: #10b981;
-  --emerald-soft: rgba(16, 185, 129, 0.14);
-  --emerald-border: rgba(16, 185, 129, 0.34);
+  --emerald-soft: rgba(16, 185, 129, 0.15);
+  --emerald-border: rgba(16, 185, 129, 0.45);
   --mint: #34d399;
   --red: #f87171;
+  --red-soft: rgba(248, 113, 113, 0.14);
   --blue: #93c5fd;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
 }
@@ -40,8 +41,9 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 52px 24px 88px;
+  padding: 28px 20px 80px;
   background-color: var(--bg);
+  background-image: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.09), transparent 55%);
   color: var(--text);
   font-family: var(--font);
   line-height: 1.5;
@@ -52,133 +54,293 @@ button, input, a {
 }
 
 main {
-  width: min(920px, 100%);
+  width: min(880px, 100%);
   margin: 0 auto;
 }
 
-/* Header */
-.hero {
-  margin-bottom: 36px;
+/* Top Navigation Bar (Immediate Stage 2 Access + Progress) */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background-color: var(--glass);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 0 var(--specular);
+  backdrop-filter: blur(24px);
 }
 
-.hero-top {
+.stage-pills {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  gap: 8px;
+}
+
+.stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.stage-pill.current {
+  background-color: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  color: var(--mint);
+}
+
+.stage-pill.next-jump {
+  background-color: var(--glass-elevated);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.stage-pill.next-jump:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+  transform: translateX(2px);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--mint);
+  box-shadow: 0 0 10px var(--mint);
+  animation: pulse 1.8s infinite;
+}
+
+/* Header with Theranos-inspired geometric blood/pill motif */
+.hero {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--mint);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(38px, 6vw, 56px);
+  font-size: clamp(40px, 6vw, 58px);
   font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-  color: var(--text);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
 }
 
 h1 span {
   color: var(--mint);
 }
 
-.meta-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background-color: var(--glass);
+.hero-sub {
+  margin: 10px 0 0;
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 540px;
+}
+
+/* Geometric Nanotainer / Capsule Visual (Theranos-inspired crisp clinical geometry) */
+.clinical-emblem {
+  flex: 0 0 auto;
+  width: 112px;
+  height: 112px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.01));
   border: 1px solid var(--border);
-  box-shadow: inset 0 1px 0 0 var(--specular);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  box-shadow: inset 0 1px 0 0 var(--specular), 0 16px 32px rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
 }
 
-.hero-copy {
-  margin: 0;
-  max-width: 660px;
-  color: var(--text-secondary);
-  font-size: 15px;
-  line-height: 1.65;
+.clinical-emblem svg {
+  width: 64px;
+  height: 64px;
 }
 
-/* Liquid Glass Cards */
+/* Cards & Step Progression */
 .glass-card {
   position: relative;
-  margin-bottom: 20px;
-  padding: 30px;
-  border-radius: 26px;
+  margin-bottom: 24px;
+  padding: 32px;
+  border-radius: 28px;
   background-color: var(--glass);
   border: 1px solid var(--border);
-  box-shadow:
-    inset 0 1px 0 0 var(--specular),
-    0 20px 44px rgba(0, 0, 0, 0.34);
+  box-shadow: inset 0 1px 0 0 var(--specular), 0 24px 48px rgba(0, 0, 0, 0.38);
   backdrop-filter: blur(28px) saturate(165%);
-  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.card-header {
+.glass-card.active-step {
+  border-color: var(--emerald-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--specular),
+    0 0 0 1px rgba(16, 185, 129, 0.2),
+    0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--emerald);
+  color: #052016;
+  font-size: 16px;
+  font-weight: 800;
+  flex-shrink: 0;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+}
+
+.step-badge.done {
+  background-color: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  color: var(--mint);
+  box-shadow: none;
+}
+
+.step-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Illusion of Choice: Big Clear Preset Tiles */
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
   margin-bottom: 24px;
 }
 
-.card-title {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+.choice-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background-color: var(--glass-inset);
   color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.18s ease;
 }
 
-.card-subtitle {
-  margin: 6px 0 0;
+.choice-tile:hover:not(:disabled) {
+  background-color: var(--glass-elevated);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+.choice-tile.active {
+  background-color: var(--emerald-soft);
+  border-color: var(--mint);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.18);
+}
+
+.choice-tile:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.choice-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-secondary);
-  font-size: 14px;
-  line-height: 1.6;
-  max-width: 650px;
+  margin-bottom: 6px;
 }
 
-/* Decision Controls */
-.decision-grid {
+.choice-tile.active .choice-tag {
+  color: var(--mint);
+}
+
+.choice-price {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slider & Live Readout */
+.control-bar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 210px;
-  gap: 28px;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
   align-items: center;
+  padding: 20px 24px;
+  border-radius: 20px;
+  background-color: var(--glass-inset);
+  border: 1px solid var(--border-subtle);
 }
 
-.field-label {
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 500;
+.price-readout-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
 .price-readout {
-  margin: 6px 0 18px;
-  font-size: clamp(44px, 6vw, 60px);
-  font-weight: 700;
+  font-size: clamp(36px, 5vw, 48px);
+  font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--text);
+  color: var(--mint);
 }
 
-/* Custom iOS Slider */
-.slider-wrap {
-  position: relative;
-  padding: 6px 0;
+.per-pill-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 6px;
+  height: 8px;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(90deg, var(--emerald) 0%, rgba(255,255,255,0.16) 0%);
   outline: none;
   cursor: pointer;
 }
@@ -186,30 +348,18 @@ input[type="range"] {
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background-color: #ffffff;
-  border: 2px solid var(--mint);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+  border: 3px solid var(--mint);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
   cursor: pointer;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  transition: transform 0.15s ease;
 }
 
 input[type="range"]::-webkit-slider-thumb:hover:not(:disabled) {
-  transform: scale(1.08);
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
-}
-
-input[type="range"]::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  border: 2px solid var(--mint);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
-  cursor: pointer;
-  transition: transform 0.16s ease;
+  transform: scale(1.1);
 }
 
 input[type="range"]:disabled {
@@ -217,269 +367,222 @@ input[type="range"]:disabled {
   cursor: not-allowed;
 }
 
-input[type="range"]:disabled::-webkit-slider-thumb {
-  cursor: not-allowed;
-  transform: none;
+.bottle-box {
+  text-align: right;
+  padding-left: 20px;
+  border-left: 1px solid var(--border-subtle);
 }
 
-.range-bounds {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 8px;
-  color: var(--text-tertiary);
+.bottle-label {
   font-size: 12px;
-  font-weight: 500;
-}
-
-.presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
-}
-
-.preset-btn {
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background-color: var(--glass-inset);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-
-.preset-btn:hover:not(:disabled) {
-  background-color: var(--glass-elevated);
-  border-color: rgba(255, 255, 255, 0.22);
-  color: var(--text);
-  transform: translateY(-1px);
-}
-
-.preset-btn.active {
-  background-color: var(--emerald-soft);
-  border-color: var(--emerald-border);
-  color: var(--mint);
-}
-
-.preset-btn:disabled {
-  opacity: 0.38;
-  cursor: not-allowed;
-}
-
-/* Bottle Summary Sub-card */
-.bottle-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  min-height: 172px;
-  padding: 22px 18px;
-  border-radius: 20px;
-  background-color: var(--glass-inset);
-  border: 1px solid var(--border-subtle);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-}
-
-.bottle-title {
-  font-size: 13px;
   font-weight: 600;
   color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
-.bottle-sub {
-  margin-top: 2px;
-  font-size: 12px;
-  color: var(--text-tertiary);
-}
-
-.bottle-value {
-  margin-top: 12px;
-  font-size: 30px;
+.bottle-val {
+  font-size: 26px;
   font-weight: 700;
-  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
-  color: var(--text);
+  margin-top: 4px;
 }
 
-/* Status & Action Bar */
-.status-pill {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+/* Unmistakable Primary Action Buttons */
+.big-cta-wrap {
   margin-top: 24px;
-  padding: 12px 16px;
-  border-radius: 14px;
-  background-color: var(--glass-inset);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-  font-size: 13px;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  flex: 0 0 8px;
-  border-radius: 50%;
-  background-color: var(--text-secondary);
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.status-pill.locked {
-  border-color: var(--emerald-border);
-  background-color: rgba(16, 185, 129, 0.08);
-  color: var(--mint);
-}
-
-.status-pill.locked .status-dot {
-  background-color: var(--mint);
-  box-shadow: 0 0 10px rgba(52, 211, 153, 0.55);
-}
-
-.action-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-top: 18px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.action-note {
-  color: var(--text-secondary);
-  font-size: 13px;
 }
 
 .primary-btn {
+  width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 12px;
   text-decoration: none;
-  padding: 12px 22px;
+  padding: 18px 28px;
   border-radius: 999px;
-  border: 1px solid rgba(52, 211, 153, 0.45);
+  border: 1px solid rgba(52, 211, 153, 0.6);
   background-color: var(--emerald);
-  color: #062118;
-  font-size: 14px;
-  font-weight: 600;
+  color: #041d14;
+  font-size: 17px;
+  font-weight: 800;
   letter-spacing: -0.01em;
   cursor: pointer;
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.35), 0 6px 20px rgba(16, 185, 129, 0.22);
-  transition: all 0.18s ease;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.45), 0 10px 28px rgba(16, 185, 129, 0.32);
+  transition: all 0.2s ease;
 }
 
 .primary-btn:hover:not(:disabled) {
   background-color: var(--mint);
-  transform: translateY(-1px);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.45), 0 8px 24px rgba(16, 185, 129, 0.3);
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.55), 0 14px 32px rgba(16, 185, 129, 0.42);
+}
+
+.primary-btn.pulse-cta {
+  animation: ctaGlow 2s infinite;
 }
 
 .primary-btn:disabled {
   cursor: default;
   transform: none;
+  animation: none;
 }
 
 .primary-btn.committed {
   background-color: var(--emerald-soft);
   border-color: var(--emerald-border);
   color: var(--mint);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  box-shadow: none;
 }
 
-/* Reveal Panel */
-.reveal-panel {
-  display: none;
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
 }
 
-.reveal-panel.visible {
-  display: block;
-  animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes ctaGlow {
+  0%, 100% { box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.45), 0 0 0 0 rgba(52, 211, 153, 0.55); }
+  50% { box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.45), 0 0 0 10px rgba(52, 211, 153, 0); }
 }
 
-/* Results */
+/* Results & Blunt Economic Concept Callouts */
 .results {
   display: none;
 }
 
 .results.visible {
   display: block;
-  animation: fadeSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes fadeSlide {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
+/* Giant Economic Concept Banner */
+.concept-banner {
+  margin-bottom: 24px;
+  padding: 28px 32px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(147, 197, 253, 0.08));
+  border: 1.5px solid var(--emerald-border);
+  box-shadow: inset 0 1px 0 0 var(--specular);
+}
+
+.concept-kicker {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--emerald);
+  color: #041d14;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.concept-headline {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 3.6vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.concept-explanation {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* 3 Core Numbers Grid */
 .metrics-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
 .metric-tile {
-  padding: 18px 16px;
-  border-radius: 18px;
+  padding: 22px 20px;
+  border-radius: 22px;
   background-color: var(--glass-inset);
   border: 1px solid var(--border-subtle);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
-.metric-label {
+.metric-concept-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
 }
 
 .metric-val {
-  margin-top: 12px;
-  font-size: clamp(22px, 2.8vw, 28px);
-  font-weight: 700;
+  margin: 10px 0 6px;
+  font-size: clamp(28px, 3.8vw, 38px);
+  font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.1;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--text);
+}
+
+.metric-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
 }
 
 .val-mint { color: var(--mint); }
 .val-red { color: var(--red); }
 .val-blue { color: var(--blue); }
 
-.insight-box {
-  margin-top: 16px;
-  padding: 16px 18px;
-  border-radius: 16px;
-  background-color: var(--glass-inset);
-  border: 1px solid var(--border-subtle);
-  color: var(--text);
-  font-size: 14px;
-  line-height: 1.65;
+/* Visual Comparison Bars (No-English-Needed Graphic) */
+.visual-bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
 }
 
-.footnote {
-  margin: 14px 0 0;
-  color: var(--text-tertiary);
-  font-size: 12px;
-  line-height: 1.6;
+.bar-card {
+  padding: 16px;
+  border-radius: 18px;
+  background-color: var(--glass-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.bar-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.bar-track {
+  height: 14px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Demand Chart */
 .chart-container {
   width: 100%;
-  border-radius: 18px;
-  padding: 14px 10px 8px;
+  border-radius: 20px;
+  padding: 16px 12px 10px;
   background-color: var(--glass-inset);
   border: 1px solid var(--border-subtle);
 }
@@ -487,344 +590,230 @@ input[type="range"]:disabled::-webkit-slider-thumb {
 canvas {
   display: block;
   width: 100%;
-  height: 320px;
+  height: 310px;
 }
 
-.legend-row {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-top: 14px;
-  color: var(--text-secondary);
-  font-size: 13px;
-}
-
-.legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.legend-swatch {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-}
-
-/* Historical Table */
-.table-scroll {
-  overflow-x: auto;
-  border-radius: 16px;
-  background-color: var(--glass-inset);
-  border: 1px solid var(--border-subtle);
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 520px;
-  font-size: 14px;
-}
-
-th {
-  padding: 13px 16px;
-  text-align: left;
-  color: var(--text-secondary);
-  font-size: 12px;
-  font-weight: 600;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-td {
-  padding: 14px 16px;
-  color: var(--text);
-  border-bottom: 1px solid var(--border-subtle);
-  font-variant-numeric: tabular-nums;
-}
-
-tr:last-child td {
-  border-bottom: none;
-}
-
-.highlight-cell {
-  color: var(--mint);
-  font-weight: 600;
-}
-
-/* Next Activity Transition Card */
-.next-activity-card {
-  border-color: var(--emerald-border);
-  background-color: rgba(16, 185, 129, 0.06);
+.chart-callout {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
   flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background-color: rgba(147, 197, 253, 0.08);
+  border: 1px solid rgba(147, 197, 253, 0.25);
+  font-size: 14px;
+  font-weight: 600;
 }
 
-/* Reset Row */
-.reset-wrap {
+/* Next Stage Banner */
+.next-stage-card {
+  border-color: var(--emerald-border);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0.03));
+  text-align: center;
+}
+
+.bottom-actions {
   display: flex;
   justify-content: center;
-  margin-top: 28px;
+  margin-top: 16px;
 }
 
 .reset-btn {
-  padding: 11px 22px;
+  padding: 10px 20px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background-color: var(--glass);
-  box-shadow: inset 0 1px 0 0 var(--specular);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: transparent;
   color: var(--text-secondary);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.18s ease;
 }
 
 .reset-btn:hover {
-  background-color: var(--glass-elevated);
   color: var(--text);
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255,255,255,0.28);
 }
 
-/* Responsive */
-@media (max-width: 760px) {
-  body {
-    padding: 36px 16px 64px;
-  }
-  .glass-card {
-    padding: 22px 20px;
-    border-radius: 22px;
-  }
-  .decision-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .bottle-card {
-    min-height: 112px;
-    flex-direction: row;
-    justify-content: space-between;
-    text-align: left;
-    padding: 18px 20px;
-  }
-  .bottle-value {
-    margin-top: 0;
-    font-size: 26px;
-  }
-  .metrics-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  canvas {
-    height: 270px;
-  }
-}
-
-@media (max-width: 480px) {
-  .action-row .primary-btn,
-  .next-activity-card .primary-btn {
-    width: 100%;
-    text-align: center;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+@media (max-width: 720px) {
+  .hero { flex-direction: column-reverse; align-items: flex-start; }
+  .clinical-emblem { width: 76px; height: 76px; border-radius: 20px; }
+  .clinical-emblem svg { width: 44px; height: 44px; }
+  .preset-grid { grid-template-columns: 1fr; }
+  .control-bar { grid-template-columns: 1fr; }
+  .bottle-box { text-align: left; padding-left: 0; border-left: none; padding-top: 14px; border-top: 1px solid var(--border-subtle); }
+  .metrics-grid { grid-template-columns: 1fr; }
+  .visual-bars { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
 <main>
-  <header class="hero">
-    <div class="hero-top">
-      <h1>Daraprim<span>.</span></h1>
-      <div class="meta-pill">25 mg Pyrimethamine · Turing Pharmaceuticals, 2015</div>
+
+  <!-- Immediate Stage Navigation (Always Accessible) -->
+  <nav class="top-nav" aria-label="Simulation stages">
+    <div class="stage-pills">
+      <span class="stage-pill current">
+        <span class="pulse-dot"></span>
+        STAGE 1 · PRICING
+      </span>
+      <a href="activity2.html" class="stage-pill next-jump">
+        STAGE 2 · MONOPOLY &amp; LAW →
+      </a>
     </div>
-    <p class="hero-copy">A pricing simulation based on Turing Pharmaceuticals’ acquisition of pyrimethamine. Set the price, commit to the decision, then examine what the model suggests happens to revenue and commercial access.</p>
+  </nav>
+
+  <!-- Hero with Theranos-inspired clinical geometric motif -->
+  <header class="hero">
+    <div class="hero-text">
+      <div class="eyebrow">Monopoly Economics · 2015 Case</div>
+      <h1>Daraprim<span>.</span></h1>
+      <p class="hero-sub">You own the only life-saving drug for toxoplasmosis. Set the price per pill and see why monopolies raise prices when patients have no choice.</p>
+    </div>
+    <div class="clinical-emblem" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <!-- Geometric hexagon + capsule + drop motif -->
+        <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="rgba(52,211,153,0.45)" stroke-width="1.5" fill="rgba(16,185,129,0.06)"/>
+        <rect x="22" y="15" width="20" height="34" rx="10" stroke="#f5f5f7" stroke-width="2"/>
+        <line x1="22" y1="32" x2="42" y2="32" stroke="#34d399" stroke-width="2"/>
+        <circle cx="32" cy="23.5" r="3" fill="#34d399"/>
+      </svg>
+    </div>
   </header>
 
-  <section class="glass-card" aria-labelledby="decision-heading">
-    <div class="card-header">
-      <h2 class="card-title" id="decision-heading">Your pricing decision</h2>
-      <p class="card-subtitle">You are responsible for setting the selling price of Daraprim in the United States. Choose a price per pill. The financial and consumer impact stays hidden until you commit.</p>
+  <!-- STEP 1: Choose Price & Lock In -->
+  <section class="glass-card active-step" id="step1Card">
+    <div class="step-header">
+      <div class="step-badge" id="step1Badge">1</div>
+      <h2 class="step-title">Choose a price &amp; lock it in</h2>
     </div>
 
-    <div class="decision-grid">
+    <!-- Illusion of Choice: 3 High-Contrast Preset Cards -->
+    <div class="preset-grid">
+      <button type="button" class="choice-tile" data-price="13.5" onclick="setPrice(13.5)">
+        <span class="choice-tag">Old Price (2015)</span>
+        <span class="choice-price">$13.50</span>
+      </button>
+      <button type="button" class="choice-tile" data-price="250" onclick="setPrice(250)">
+        <span class="choice-tag">Moderate Hike</span>
+        <span class="choice-price">$250</span>
+      </button>
+      <button type="button" class="choice-tile active" data-price="750" onclick="setPrice(750)">
+        <span class="choice-tag">Turing Monopoly Price</span>
+        <span class="choice-price">$750</span>
+      </button>
+    </div>
+
+    <div class="control-bar">
       <div>
-        <div class="field-label">Selling price per pill (USD)</div>
-        <div class="price-readout" id="priceDisplay">$13.50</div>
-        <div class="slider-wrap">
-          <input id="priceSlider" type="range" min="13.5" max="750" step="0.5" value="13.5" aria-label="Select selling price per pill">
+        <div class="price-readout-row">
+          <div class="price-readout" id="priceDisplay">$750.00</div>
+          <div class="per-pill-label">/ pill</div>
         </div>
-        <div class="range-bounds">
-          <span>$13.50 Original</span>
-          <span>$750.00 Turing</span>
-        </div>
-        <div class="presets" aria-label="Preset prices">
-          <button type="button" class="preset-btn active" data-price="13.5" onclick="setPrice(13.5)">$13.50 Original</button>
-          <button type="button" class="preset-btn" data-price="100" onclick="setPrice(100)">$100</button>
-          <button type="button" class="preset-btn" data-price="250" onclick="setPrice(250)">$250</button>
-          <button type="button" class="preset-btn" data-price="500" onclick="setPrice(500)">$500</button>
-          <button type="button" class="preset-btn" data-price="750" onclick="setPrice(750)">$750 Turing</button>
-        </div>
+        <input id="priceSlider" type="range" min="13.5" max="750" step="0.5" value="750" aria-label="Select selling price per pill">
       </div>
-
-      <div class="bottle-card">
-        <div>
-          <div class="bottle-title">100-Pill Bottle</div>
-          <div class="bottle-sub">USD per bottle</div>
-        </div>
-        <div class="bottle-value" id="bottlePrice">$1,350</div>
+      <div class="bottle-box">
+        <div class="bottle-label">100-Pill Bottle</div>
+        <div class="bottle-val" id="bottlePrice">$75,000</div>
       </div>
     </div>
 
-    <div class="status-pill" id="statusPill" role="status" aria-live="polite">
-      <span class="status-dot"></span>
-      <span id="statusText">Decision pending. Select a price and lock in your decision.</span>
-    </div>
-
-    <div class="action-row">
-      <div class="action-note" id="decisionText">Your financial and consumer impact will remain hidden until you reveal your decision.</div>
-      <button class="primary-btn" id="lockButton" type="button" onclick="lockDecision()">Lock In Decision</button>
+    <div class="big-cta-wrap">
+      <button class="primary-btn pulse-cta" id="actionButton" type="button" onclick="handleMainAction()">
+        <span>1. Lock Price &amp; See Economic Impact</span>
+        <span>→</span>
+      </button>
     </div>
   </section>
 
-  <section id="revealPanel" class="glass-card reveal-panel" aria-labelledby="locked-heading">
-    <div class="card-header" style="margin-bottom: 0;">
-      <h2 class="card-title" id="locked-heading">Your price has been committed</h2>
-      <p class="card-subtitle">Your pricing decision cannot be changed. Reveal the modeled economic and consumer consequences of your choice.</p>
-    </div>
-    <div class="action-row">
-      <div class="action-note" id="lockedPrice"></div>
-      <button class="primary-btn" id="revealButton" type="button" onclick="revealResults()">Reveal Consequences</button>
-    </div>
-  </section>
-
+  <!-- STEP 2: Economic Concepts & Results -->
   <div id="results" class="results">
-    <section class="glass-card" aria-labelledby="perf-heading">
-      <div class="card-header">
-        <h2 class="card-title" id="perf-heading">Financial performance</h2>
+
+    <!-- Unmistakable Economic Lesson Banner -->
+    <section class="concept-banner">
+      <span class="concept-kicker" id="conceptTag">CORE CONCEPT: INELASTIC DEMAND</span>
+      <h2 class="concept-headline" id="conceptHeadline"></h2>
+      <p class="concept-explanation" id="conceptExplanation"></p>
+    </section>
+
+    <!-- 3 Key Numbers -->
+    <section class="glass-card">
+      <div class="step-header">
+        <div class="step-badge">2</div>
+        <h2 class="step-title">The Trade-Off: Revenue vs. Patients</h2>
       </div>
+
       <div class="metrics-grid">
         <div class="metric-tile">
-          <div class="metric-label">Price per pill</div>
-          <div class="metric-val" id="metricPrice">$13.50</div>
+          <div class="metric-concept-tag">Total Revenue (P × Q)</div>
+          <div class="metric-val val-mint" id="metricRevenue">$18.00M</div>
+          <div class="metric-sub" id="revenueChange">+3,604% vs. $13.50</div>
         </div>
         <div class="metric-tile">
-          <div class="metric-label">Annual gross revenue</div>
-          <div class="metric-val val-mint" id="metricRevenue">$486.0K</div>
+          <div class="metric-concept-tag">Quantity Demanded (Q)</div>
+          <div class="metric-val" id="metricVolume">24,000</div>
+          <div class="metric-sub" id="volumeChange">-33.3% pills sold</div>
         </div>
         <div class="metric-tile">
-          <div class="metric-label">Annual pills sold</div>
-          <div class="metric-val" id="metricVolume">36,000</div>
+          <div class="metric-concept-tag">Patients Priced Out</div>
+          <div class="metric-val val-red" id="pricedOut">727</div>
+          <div class="metric-sub" id="accessSub">66.7% still have access</div>
         </div>
-        <div class="metric-tile">
-          <div class="metric-label">Estimated patient equivalents</div>
-          <div class="metric-val val-blue" id="metricPatients">2,182</div>
+      </div>
+
+      <!-- Visual Bars so even non-English readers see Revenue UP / Access DOWN -->
+      <div class="visual-bars">
+        <div class="bar-card">
+          <div class="bar-header">
+            <span>REVENUE GAIN</span>
+            <span class="val-mint" id="revBarLabel">37.0×</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" id="revBarFill" style="width: 100%; background-color: var(--mint);"></div>
+          </div>
+        </div>
+        <div class="bar-card">
+          <div class="bar-header">
+            <span>PATIENT ACCESS</span>
+            <span class="val-blue" id="accBarLabel">66.7%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" id="accBarFill" style="width: 66.7%; background-color: var(--blue);"></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="glass-card" aria-labelledby="impact-heading">
-      <div class="card-header">
-        <h2 class="card-title" id="impact-heading">Consumer and financial impact</h2>
-        <p class="card-subtitle">Modeled trade-offs relative to the $13.50 commercial baseline.</p>
-      </div>
-      <div class="metrics-grid">
-        <div class="metric-tile">
-          <div class="metric-label">Revenue change</div>
-          <div class="metric-val val-mint" id="revenueChange">+0.0%</div>
-        </div>
-        <div class="metric-tile">
-          <div class="metric-label">Volume change</div>
-          <div class="metric-val val-red" id="volumeChange">+0.0%</div>
-        </div>
-        <div class="metric-tile">
-          <div class="metric-label">Patients priced out*</div>
-          <div class="metric-val val-red" id="pricedOut">0</div>
-        </div>
-        <div class="metric-tile">
-          <div class="metric-label">Commercial access remaining</div>
-          <div class="metric-val val-blue" id="access">100.0%</div>
-        </div>
-      </div>
-      <div class="insight-box" id="insight"></div>
-      <p class="footnote">*Estimated reduction in commercial patient equivalents relative to the original baseline. This is not a verified count of people denied treatment. Patient assistance programs and hospital purchasing decisions are not separately modeled.</p>
-    </section>
-
-    <section class="glass-card" aria-labelledby="demand-heading">
-      <div class="card-header">
-        <h2 class="card-title" id="demand-heading">Demand curve</h2>
-        <p class="card-subtitle">Annual commercial pill volume plotted against unit price.</p>
+    <!-- Steep Inelastic Demand Curve -->
+    <section class="glass-card">
+      <div class="step-header">
+        <div class="step-badge">3</div>
+        <h2 class="step-title">Why the Curve Is So Steep: Price Elasticity (PED = -0.10)</h2>
       </div>
       <div class="chart-container">
-        <canvas id="chart" role="img" aria-label="Demand curve showing annual commercial pill volume against price per pill"></canvas>
+        <canvas id="chart" role="img" aria-label="Inelastic demand curve showing price versus pills sold"></canvas>
       </div>
-      <div class="legend-row">
-        <span class="legend-item"><span class="legend-swatch" style="background-color: #93c5fd;"></span>Demand curve</span>
-        <span class="legend-item"><span class="legend-swatch" style="background-color: #34d399;"></span>Selected price</span>
+      <div class="chart-callout">
+        <span>|PED| = 0.10 &lt; 1 &nbsp;→&nbsp; <strong>Inelastic Demand</strong></span>
+        <span style="color: var(--blue);">A 5,456% price hike only cut demand by 33%</span>
       </div>
-      <p class="footnote">Constant-elasticity demand model calibrated to the two supplied historical commercial-volume observations: 36,000 pills at $13.50 and 24,000 pills at $750.</p>
     </section>
 
-    <section class="glass-card" aria-labelledby="history-heading">
-      <div class="card-header">
-        <h2 class="card-title" id="history-heading">Historical comparison</h2>
-        <p class="card-subtitle">Reference commercial pricing and volume across ownership eras.</p>
+    <!-- Stage 2 CTA -->
+    <section class="glass-card next-stage-card">
+      <h2 class="step-title" style="margin-bottom: 8px;">Ready for Stage 2: Competition &amp; Monopoly Power</h2>
+      <p class="hero-sub" style="margin: 0 auto 22px;">What happens when generic rivals try to enter the market and undercut your price?</p>
+      <a href="activity2.html" class="primary-btn pulse-cta">
+        <span>Continue to Stage 2</span>
+        <span>→</span>
+      </a>
+      <div class="bottom-actions">
+        <button type="button" class="reset-btn" onclick="resetSimulation()">↺ Test Another Price</button>
       </div>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Year / Company</th>
-              <th>Price / Pill</th>
-              <th>Annual Volume</th>
-              <th>Gross Revenue</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>2010 / CorePharma</td>
-              <td>$1.00</td>
-              <td>37–40K</td>
-              <td>~$37–40K</td>
-            </tr>
-            <tr>
-              <td>2015 / Impax</td>
-              <td>$13.50</td>
-              <td>36,000</td>
-              <td>$486K</td>
-            </tr>
-            <tr>
-              <td>2015 / Turing</td>
-              <td class="highlight-cell">$750.00</td>
-              <td>24,000</td>
-              <td class="highlight-cell">$18M</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="footnote">Historical revenue figures are approximate gross-revenue calculations based on supplied annualized commercial volumes, not net income or net sales.</p>
     </section>
 
-    <!-- Link to Activity 2 (activity2.html) -->
-    <section class="glass-card next-activity-card" aria-labelledby="next-act-heading">
-      <div>
-        <h2 class="card-title" id="next-act-heading">Continue to Activity 2</h2>
-        <p class="card-subtitle" style="margin-top: 4px;">Generic rivals want to produce affordable alternatives. Decide whether to comply with the Competition Act or defend your monopoly.</p>
-      </div>
-      <a href="activity2.html" class="primary-btn">Activity 2 →</a>
-    </section>
-
-    <div class="reset-wrap">
-      <button type="button" class="reset-btn" onclick="resetSimulation()">Reset Simulation</button>
-    </div>
   </div>
 </main>
 
@@ -834,15 +823,14 @@ const Q0 = 36000;
 const P1 = 750;
 const Q1 = 24000;
 const PILLS_PER_PATIENT = 16.5;
-const elasticity = Math.log(Q1 / Q0) / Math.log(P1 / P0);
+const elasticity = Math.log(Q1 / Q0) / Math.log(P1 / P0); // -0.1008 (Highly Inelastic)
 
 const slider = document.getElementById("priceSlider");
 const canvas = document.getElementById("chart");
 const ctx = canvas.getContext("2d");
 
 let locked = false;
-let revealed = false;
-let selectedPrice = P0;
+let selectedPrice = 750;
 
 function demand(price) {
   return Q0 * Math.pow(price / P0, elasticity);
@@ -862,8 +850,13 @@ function formatCompactMoney(n) {
   return formatWholeMoney(n);
 }
 
-function syncPresetPills(currentPrice) {
-  document.querySelectorAll(".preset-btn").forEach(btn => {
+function updateSliderFill(price) {
+  const pct = ((price - P0) / (P1 - P0)) * 100;
+  slider.style.background = `linear-gradient(90deg, var(--emerald) ${pct}%, rgba(255,255,255,0.16) ${pct}%)`;
+}
+
+function syncPresetTiles(currentPrice) {
+  document.querySelectorAll(".choice-tile").forEach(btn => {
     const presetVal = Number(btn.dataset.price);
     btn.classList.toggle("active", Math.abs(presetVal - currentPrice) < 0.01);
   });
@@ -879,45 +872,36 @@ function updatePriceDisplay() {
   const price = Number(slider.value);
   document.getElementById("priceDisplay").textContent = "$" + price.toFixed(2);
   document.getElementById("bottlePrice").textContent = formatWholeMoney(price * 100);
-  syncPresetPills(price);
+  updateSliderFill(price);
+  syncPresetTiles(price);
 }
 
-function lockDecision() {
+// Single-click flow: Locks decision AND immediately reveals economic concepts
+function handleMainAction() {
   if (locked) return;
   selectedPrice = Number(slider.value);
   locked = true;
+
   slider.disabled = true;
-  document.querySelectorAll(".preset-btn").forEach(btn => btn.disabled = true);
+  document.querySelectorAll(".choice-tile").forEach(btn => btn.disabled = true);
 
-  const lockButton = document.getElementById("lockButton");
-  lockButton.disabled = true;
-  lockButton.textContent = "Decision Locked ✓";
-  lockButton.classList.add("committed");
+  const step1Card = document.getElementById("step1Card");
+  step1Card.classList.remove("active-step");
 
-  const statusPill = document.getElementById("statusPill");
-  statusPill.classList.add("locked");
-  document.getElementById("statusText").textContent = "Decision successfully locked. Your price cannot be changed.";
+  const step1Badge = document.getElementById("step1Badge");
+  step1Badge.textContent = "✓";
+  step1Badge.classList.add("done");
 
-  document.getElementById("decisionText").textContent = "Your selected price is committed.";
-  document.getElementById("lockedPrice").textContent = "Your committed price: " + formatPillPrice(selectedPrice) + " per pill";
+  const btn = document.getElementById("actionButton");
+  btn.disabled = true;
+  btn.classList.remove("pulse-cta");
+  btn.classList.add("committed");
+  btn.innerHTML = `<span>Price Locked at ${formatPillPrice(selectedPrice)} / pill</span><span>✓</span>`;
 
-  const revealPanel = document.getElementById("revealPanel");
-  revealPanel.classList.add("visible");
-  revealPanel.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-function revealResults() {
-  if (!locked || revealed) return;
-  revealed = true;
   updateResults();
 
   const resultsEl = document.getElementById("results");
   resultsEl.classList.add("visible");
-
-  const revealBtn = document.getElementById("revealButton");
-  revealBtn.disabled = true;
-  revealBtn.textContent = "Consequences Revealed ✓";
-  revealBtn.classList.add("committed");
 
   requestAnimationFrame(() => {
     drawChart(selectedPrice);
@@ -932,28 +916,46 @@ function updateResults() {
   const baselineRevenue = P0 * Q0;
   const baselinePatients = Q0 / PILLS_PER_PATIENT;
   const patients = volume / PILLS_PER_PATIENT;
-  const pricedOut = baselinePatients - patients;
+  const pricedOut = Math.max(0, baselinePatients - patients);
   const revenuePct = (revenue / baselineRevenue - 1) * 100;
   const volumePct = (volume / Q0 - 1) * 100;
   const accessPct = (volume / Q0) * 100;
+  const revMultiplier = revenue / baselineRevenue;
 
-  document.getElementById("metricPrice").textContent = "$" + price.toFixed(2);
   document.getElementById("metricRevenue").textContent = formatCompactMoney(revenue);
+  document.getElementById("revenueChange").textContent =
+    (revenuePct >= 0 ? "+" : "") + Math.round(revenuePct).toLocaleString("en-US") + "% vs. $13.50";
+
   document.getElementById("metricVolume").textContent = Math.round(volume).toLocaleString("en-US");
-  document.getElementById("metricPatients").textContent = Math.round(patients).toLocaleString("en-US");
+  document.getElementById("volumeChange").textContent =
+    (volumePct >= 0 ? "+" : "") + volumePct.toFixed(1) + "% pills sold";
 
-  document.getElementById("revenueChange").textContent = (revenuePct >= 0 ? "+" : "") + revenuePct.toFixed(1) + "%";
-  document.getElementById("volumeChange").textContent = (volumePct >= 0 ? "+" : "") + volumePct.toFixed(1) + "%";
-  document.getElementById("pricedOut").textContent = Math.round(Math.max(0, pricedOut)).toLocaleString("en-US");
-  document.getElementById("access").textContent = accessPct.toFixed(1) + "%";
+  document.getElementById("pricedOut").textContent = Math.round(pricedOut).toLocaleString("en-US");
+  document.getElementById("accessSub").textContent = accessPct.toFixed(1) + "% still have access";
 
-  let message;
-  if (price === P0) {
-    message = "You maintained the original $13.50 price. Annual gross revenue is approximately $486,000. The model retains all 36,000 annual commercial pills.";
+  // Visual bars
+  document.getElementById("revBarLabel").textContent = revMultiplier.toFixed(1) + "×";
+  document.getElementById("revBarFill").style.width = Math.min(100, (revMultiplier / 37.04) * 100) + "%";
+  document.getElementById("accBarLabel").textContent = accessPct.toFixed(1) + "%";
+  document.getElementById("accBarFill").style.width = accessPct + "%";
+
+  // Blunt, unmistakable economic concept explanation
+  const headline = document.getElementById("conceptHeadline");
+  const explanation = document.getElementById("conceptExplanation");
+
+  if (price <= 15) {
+    headline.textContent = "Baseline Pricing Leaves Monopoly Profit on the Table";
+    explanation.innerHTML =
+      "At <strong>" + formatPillPrice(price) + "</strong>, all 36,000 pills are sold, but you only make <strong>" +
+      formatCompactMoney(revenue) + "</strong>. Because Daraprim has <strong>Price Inelastic Demand (PED = -0.10)</strong> and <strong>zero substitutes</strong>, patients must buy it to survive—meaning a massive price hike increases total revenue.";
   } else {
-    message = "At " + formatPillPrice(price) + " per pill, annual gross revenue is " + formatCompactMoney(revenue) + ". You generate " + Math.round(revenuePct) + "% more revenue than at the original price, while modeled commercial patient equivalents decline by approximately " + Math.round(Math.max(0, pricedOut)).toLocaleString("en-US") + ".";
+    headline.textContent = "Inelastic Demand + Monopoly = Massive Profit from Price Hikes";
+    explanation.innerHTML =
+      "Because Daraprim treats a life-threatening infection and has <strong>no legal substitutes</strong>, demand is <strong>price inelastic (PED = -0.10)</strong>. Raising the price to <strong>" +
+      formatPillPrice(price) + "</strong> drives your revenue up by <strong>" + Math.round(revenuePct).toLocaleString("en-US") +
+      "%</strong> to <strong>" + formatCompactMoney(revenue) + "</strong>, even though <strong>" +
+      Math.round(pricedOut).toLocaleString("en-US") + " patients</strong> are priced out.";
   }
-  document.getElementById("insight").textContent = message;
 }
 
 function drawChart(pricePoint) {
@@ -966,9 +968,9 @@ function drawChart(pricePoint) {
   canvas.height = height * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const left = 56;
-  const right = 24;
-  const top = 22;
+  const left = 58;
+  const right = 26;
+  const top = 24;
   const bottom = 44;
   const plotW = width - left - right;
   const plotH = height - top - bottom;
@@ -977,7 +979,7 @@ function drawChart(pricePoint) {
   const toY = p => top + ((800 - p) / 800) * plotH;
 
   ctx.clearRect(0, 0, width, height);
-  ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+  ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
 
   ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
   ctx.lineWidth = 1;
@@ -1005,12 +1007,18 @@ function drawChart(pricePoint) {
 
   ctx.textAlign = "center";
   ctx.fillStyle = "#a1a1aa";
-  ctx.fillText("Annual commercial pills sold", left + plotW / 2, height - 6);
+  ctx.fillText("Quantity Demanded (Pills / Year)", left + plotW / 2, height - 6);
 
+  // Shaded Revenue Rectangle (Price * Quantity)
+  const qSelected = demand(pricePoint);
+  const sx = toX(qSelected);
+  const sy = toY(pricePoint);
+  ctx.fillStyle = "rgba(16, 185, 129, 0.10)";
+  ctx.fillRect(left, sy, sx - left, (height - bottom) - sy);
+
+  // Steep Inelastic Demand Curve
   ctx.strokeStyle = "#93c5fd";
-  ctx.lineWidth = 2.5;
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
+  ctx.lineWidth = 3;
   ctx.beginPath();
   for (let i = 0; i <= 240; i++) {
     const p = P0 + ((P1 - P0) * i) / 240;
@@ -1020,30 +1028,26 @@ function drawChart(pricePoint) {
   }
   ctx.stroke();
 
-  function drawRefPoint(p, q, label, offsetX, offsetY) {
+  // Reference endpoints
+  function drawRef(p, q, label, ox, oy) {
     const x = toX(q);
     const y = toY(p);
     ctx.fillStyle = "#93c5fd";
     ctx.beginPath();
     ctx.arc(x, y, 4.5, 0, Math.PI * 2);
     ctx.fill();
-
     ctx.fillStyle = "#a1a1aa";
-    ctx.font = '500 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
-    ctx.textAlign = offsetX < 0 ? "right" : "left";
-    ctx.fillText(label, x + offsetX, y + offsetY);
+    ctx.textAlign = ox < 0 ? "right" : "left";
+    ctx.fillText(label, x + ox, y + oy);
   }
 
-  drawRefPoint(13.5, 36000, "Impax ($13.50)", -10, -8);
-  drawRefPoint(750, 24000, "Turing ($750)", 10, 4);
+  drawRef(13.5, 36000, "$13.50 (36K)", -8, -8);
+  drawRef(750, 24000, "$750 (24K)", 8, 4);
 
-  const qSelected = demand(pricePoint);
-  const sx = toX(qSelected);
-  const sy = toY(pricePoint);
-
+  // Selected Point
   ctx.save();
   ctx.setLineDash([4, 4]);
-  ctx.strokeStyle = "rgba(52, 211, 153, 0.5)";
+  ctx.strokeStyle = "rgba(52, 211, 153, 0.75)";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(left, sy);
@@ -1052,58 +1056,47 @@ function drawChart(pricePoint) {
   ctx.stroke();
   ctx.restore();
 
-  ctx.fillStyle = "rgba(52, 211, 153, 0.2)";
+  ctx.fillStyle = "rgba(52, 211, 153, 0.25)";
   ctx.beginPath();
-  ctx.arc(sx, sy, 11, 0, Math.PI * 2);
+  ctx.arc(sx, sy, 12, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = "#34d399";
   ctx.beginPath();
-  ctx.arc(sx, sy, 5.5, 0, Math.PI * 2);
+  ctx.arc(sx, sy, 6, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = "#34d399";
-  ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
   ctx.textAlign = "left";
-  ctx.fillText("Your Price (" + formatPillPrice(pricePoint) + ")", left + 8, Math.max(top + 12, sy - 8));
+  ctx.fillText("YOU: " + formatPillPrice(pricePoint), left + 10, Math.max(top + 14, sy - 8));
 }
 
 function resetSimulation() {
   locked = false;
-  revealed = false;
-  selectedPrice = P0;
   slider.disabled = false;
-  slider.value = P0;
-  document.querySelectorAll(".preset-btn").forEach(btn => btn.disabled = false);
+  document.querySelectorAll(".choice-tile").forEach(btn => btn.disabled = false);
 
-  const lockButton = document.getElementById("lockButton");
-  lockButton.disabled = false;
-  lockButton.textContent = "Lock In Decision";
-  lockButton.classList.remove("committed");
+  const step1Card = document.getElementById("step1Card");
+  step1Card.classList.add("active-step");
 
-  const statusPill = document.getElementById("statusPill");
-  statusPill.classList.remove("locked");
-  document.getElementById("statusText").textContent = "Decision pending. Select a price and lock in your decision.";
+  const step1Badge = document.getElementById("step1Badge");
+  step1Badge.textContent = "1";
+  step1Badge.classList.remove("done");
 
-  document.getElementById("decisionText").textContent = "Your financial and consumer impact will remain hidden until you reveal your decision.";
-
-  const revealPanel = document.getElementById("revealPanel");
-  revealPanel.classList.remove("visible");
-
-  const revealBtn = document.getElementById("revealButton");
-  revealBtn.disabled = false;
-  revealBtn.textContent = "Reveal Consequences";
-  revealBtn.classList.remove("committed");
+  const btn = document.getElementById("actionButton");
+  btn.disabled = false;
+  btn.classList.add("pulse-cta");
+  btn.classList.remove("committed");
+  btn.innerHTML = `<span>1. Lock Price &amp; See Economic Impact</span><span>→</span>`;
 
   document.getElementById("results").classList.remove("visible");
-
   updatePriceDisplay();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 slider.addEventListener("input", updatePriceDisplay);
 window.addEventListener("resize", () => {
-  if (revealed) drawChart(selectedPrice);
+  if (locked) drawChart(selectedPrice);
 });
 
 updatePriceDisplay();
