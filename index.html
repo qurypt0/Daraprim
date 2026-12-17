@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d0e11">
-<title>Daraprim — Pricing Simulation</title>
+<title>Daraprim — Interactive Case Study</title>
 <style>
 :root {
   --bg: #0d0e11;
@@ -22,7 +22,6 @@
   --emerald-border: rgba(16, 185, 129, 0.45);
   --mint: #34d399;
   --red: #f87171;
-  --red-soft: rgba(248, 113, 113, 0.14);
   --blue: #93c5fd;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
 }
@@ -34,22 +33,26 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 28px 20px 80px;
+  padding: 28px 20px 60px;
   background-color: var(--bg);
-  background-image: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.09), transparent 55%);
+  background-image:
+    radial-gradient(circle at 50% -15%, rgba(16, 185, 129, 0.12), transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(147, 197, 253, 0.05), transparent 45%);
   color: var(--text);
   font-family: var(--font);
   line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-button, input, a {
+button, a {
   font: inherit;
 }
 
@@ -58,13 +61,13 @@ main {
   margin: 0 auto;
 }
 
-/* Top Navigation Bar (Immediate Stage 2 Access + Progress) */
+/* Subtle Top Nav */
 .top-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 32px;
+  margin-bottom: 36px;
   padding: 10px 14px;
   border-radius: 999px;
   background-color: var(--glass);
@@ -77,6 +80,7 @@ main {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .stage-pill {
@@ -98,16 +102,15 @@ main {
   color: var(--mint);
 }
 
-.stage-pill.next-jump {
+.stage-pill.jump {
   background-color: var(--glass-elevated);
   border: 1px solid var(--border);
-  color: var(--text);
+  color: var(--text-secondary);
 }
 
-.stage-pill.next-jump:hover {
+.stage-pill.jump:hover {
   border-color: var(--mint);
   color: var(--mint);
-  transform: translateX(2px);
 }
 
 .pulse-dot {
@@ -119,13 +122,26 @@ main {
   animation: pulse 1.8s infinite;
 }
 
-/* Header with Theranos-inspired geometric blood/pill motif */
-.hero {
+/* Hero Landing Card */
+.landing-card {
+  position: relative;
+  padding: 48px 44px;
+  border-radius: 32px;
+  background-color: var(--glass);
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 0 var(--specular),
+    0 28px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(28px) saturate(165%);
+  overflow: hidden;
+}
+
+.hero-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 32px;
+  gap: 32px;
+  margin-bottom: 36px;
 }
 
 .hero-text {
@@ -136,7 +152,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
   color: var(--mint);
   font-size: 12px;
   font-weight: 700;
@@ -146,10 +162,10 @@ main {
 
 h1 {
   margin: 0;
-  font-size: clamp(40px, 6vw, 58px);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.02;
+  font-size: clamp(48px, 8vw, 76px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
 }
 
 h1 span {
@@ -157,242 +173,127 @@ h1 span {
 }
 
 .hero-sub {
-  margin: 10px 0 0;
-  font-size: 16px;
+  margin: 16px 0 0;
+  font-size: clamp(17px, 2.2vw, 20px);
   color: var(--text-secondary);
-  max-width: 540px;
+  max-width: 520px;
+  line-height: 1.45;
 }
 
-/* Geometric Nanotainer / Capsule Visual (Theranos-inspired crisp clinical geometry) */
+/* Geometric Clinical Emblem */
 .clinical-emblem {
   flex: 0 0 auto;
-  width: 112px;
-  height: 112px;
-  border-radius: 28px;
+  width: 132px;
+  height: 132px;
+  border-radius: 32px;
   background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.01));
   border: 1px solid var(--border);
-  box-shadow: inset 0 1px 0 0 var(--specular), 0 16px 32px rgba(0,0,0,0.4);
+  box-shadow: inset 0 1px 0 0 var(--specular), 0 18px 36px rgba(0,0,0,0.45);
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
 }
 
 .clinical-emblem svg {
-  width: 64px;
-  height: 64px;
+  width: 76px;
+  height: 76px;
 }
 
-/* Cards & Step Progression */
-.glass-card {
-  position: relative;
-  margin-bottom: 24px;
-  padding: 32px;
-  border-radius: 28px;
-  background-color: var(--glass);
-  border: 1px solid var(--border);
-  box-shadow: inset 0 1px 0 0 var(--specular), 0 24px 48px rgba(0, 0, 0, 0.38);
-  backdrop-filter: blur(28px) saturate(165%);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.glass-card.active-step {
-  border-color: var(--emerald-border);
-  box-shadow:
-    inset 0 1px 0 0 var(--specular),
-    0 0 0 1px rgba(16, 185, 129, 0.2),
-    0 24px 48px rgba(0, 0, 0, 0.45);
-}
-
-.step-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 22px;
-}
-
-.step-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background-color: var(--emerald);
-  color: #052016;
-  font-size: 16px;
-  font-weight: 800;
-  flex-shrink: 0;
-  box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
-}
-
-.step-badge.done {
-  background-color: var(--emerald-soft);
-  border: 1px solid var(--emerald-border);
-  color: var(--mint);
-  box-shadow: none;
-}
-
-.step-title {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-}
-
-/* Illusion of Choice: Big Clear Preset Tiles */
-.preset-grid {
+/* 3-Stat Case Snapshot (Instant Context for Audience) */
+.snapshot-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 14px;
+  margin-bottom: 36px;
 }
 
-.choice-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 18px;
-  border-radius: 20px;
-  border: 1.5px solid var(--border);
-  background-color: var(--glass-inset);
-  color: var(--text);
-  cursor: pointer;
-  text-align: left;
-  transition: all 0.18s ease;
-}
-
-.choice-tile:hover:not(:disabled) {
-  background-color: var(--glass-elevated);
-  border-color: rgba(255, 255, 255, 0.28);
-  transform: translateY(-2px);
-}
-
-.choice-tile.active {
-  background-color: var(--emerald-soft);
-  border-color: var(--mint);
-  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.18);
-}
-
-.choice-tile:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.choice-tag {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  margin-bottom: 6px;
-}
-
-.choice-tile.active .choice-tag {
-  color: var(--mint);
-}
-
-.choice-price {
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Slider & Live Readout */
-.control-bar {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 24px;
-  align-items: center;
-  padding: 20px 24px;
+.snapshot-tile {
+  padding: 20px;
   border-radius: 20px;
   background-color: var(--glass-inset);
   border: 1px solid var(--border-subtle);
 }
 
-.price-readout-row {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.price-readout {
-  font-size: clamp(36px, 5vw, 48px);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--mint);
-}
-
-.per-pill-label {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 8px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--emerald) 0%, rgba(255,255,255,0.16) 0%);
-  outline: none;
-  cursor: pointer;
-}
-
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  border: 3px solid var(--mint);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-input[type="range"]::-webkit-slider-thumb:hover:not(:disabled) {
-  transform: scale(1.1);
-}
-
-input[type="range"]:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.bottle-box {
-  text-align: right;
-  padding-left: 20px;
-  border-left: 1px solid var(--border-subtle);
-}
-
-.bottle-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.bottle-val {
-  font-size: 26px;
+.snapshot-label {
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.snapshot-val {
+  margin-top: 8px;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
+}
+
+.snapshot-sub {
   margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-tertiary);
 }
 
-/* Unmistakable Primary Action Buttons */
-.big-cta-wrap {
-  margin-top: 24px;
+.val-mint { color: var(--mint); }
+.val-red { color: var(--red); }
+.val-blue { color: var(--blue); }
+
+/* Stage Roadmap */
+.roadmap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 32px;
 }
 
+.roadmap-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background-color: var(--glass-inset);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.2s ease;
+}
+
+.roadmap-item:hover {
+  background-color: var(--glass-elevated);
+  border-color: var(--emerald-border);
+  transform: translateY(-1px);
+}
+
+.roadmap-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  color: var(--mint);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.roadmap-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.roadmap-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Primary CTA */
 .primary-btn {
   width: 100%;
   display: inline-flex;
@@ -400,40 +301,32 @@ input[type="range"]:disabled {
   justify-content: center;
   gap: 12px;
   text-decoration: none;
-  padding: 18px 28px;
+  padding: 20px 28px;
   border-radius: 999px;
-  border: 1px solid rgba(52, 211, 153, 0.6);
+  border: 1px solid rgba(52, 211, 153, 0.65);
   background-color: var(--emerald);
   color: #041d14;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.01em;
   cursor: pointer;
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.45), 0 10px 28px rgba(16, 185, 129, 0.32);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.45), 0 12px 32px rgba(16, 185, 129, 0.35);
   transition: all 0.2s ease;
+  animation: ctaGlow 2.2s infinite;
 }
 
-.primary-btn:hover:not(:disabled) {
+.primary-btn:hover {
   background-color: var(--mint);
   transform: translateY(-2px);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.55), 0 14px 32px rgba(16, 185, 129, 0.42);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.55), 0 16px 36px rgba(16, 185, 129, 0.45);
 }
 
-.primary-btn.pulse-cta {
-  animation: ctaGlow 2s infinite;
-}
-
-.primary-btn:disabled {
-  cursor: default;
-  transform: none;
-  animation: none;
-}
-
-.primary-btn.committed {
-  background-color: var(--emerald-soft);
-  border-color: var(--emerald-border);
-  color: var(--mint);
-  box-shadow: none;
+.key-hint {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
 }
 
 @keyframes pulse {
@@ -442,664 +335,108 @@ input[type="range"]:disabled {
 }
 
 @keyframes ctaGlow {
-  0%, 100% { box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.45), 0 0 0 0 rgba(52, 211, 153, 0.55); }
+  0%, 100% { box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.45), 0 0 0 0 rgba(52, 211, 153, 0.5); }
   50% { box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.45), 0 0 0 10px rgba(52, 211, 153, 0); }
 }
 
-/* Results & Blunt Economic Concept Callouts */
-.results {
-  display: none;
-}
-
-.results.visible {
-  display: block;
-  animation: fadeSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes fadeSlide {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Giant Economic Concept Banner */
-.concept-banner {
-  margin-bottom: 24px;
-  padding: 28px 32px;
-  border-radius: 28px;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(147, 197, 253, 0.08));
-  border: 1.5px solid var(--emerald-border);
-  box-shadow: inset 0 1px 0 0 var(--specular);
-}
-
-.concept-kicker {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background-color: var(--emerald);
-  color: #041d14;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-
-.concept-headline {
-  margin: 0 0 10px;
-  font-size: clamp(24px, 3.6vw, 32px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-
-.concept-explanation {
-  margin: 0;
-  font-size: 16px;
-  color: var(--text);
-  line-height: 1.6;
-}
-
-/* 3 Core Numbers Grid */
-.metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-bottom: 20px;
-}
-
-.metric-tile {
-  padding: 22px 20px;
-  border-radius: 22px;
-  background-color: var(--glass-inset);
-  border: 1px solid var(--border-subtle);
-}
-
-.metric-concept-tag {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-.metric-val {
-  margin: 10px 0 6px;
-  font-size: clamp(28px, 3.8vw, 38px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.metric-sub {
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.val-mint { color: var(--mint); }
-.val-red { color: var(--red); }
-.val-blue { color: var(--blue); }
-
-/* Visual Comparison Bars (No-English-Needed Graphic) */
-.visual-bars {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.bar-card {
-  padding: 16px;
-  border-radius: 18px;
-  background-color: var(--glass-inset);
-  border: 1px solid var(--border-subtle);
-}
-
-.bar-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-
-.bar-track {
-  height: 14px;
-  border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-}
-
-.bar-fill {
-  height: 100%;
-  border-radius: 999px;
-  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Demand Chart */
-.chart-container {
-  width: 100%;
-  border-radius: 20px;
-  padding: 16px 12px 10px;
-  background-color: var(--glass-inset);
-  border: 1px solid var(--border-subtle);
-}
-
-canvas {
-  display: block;
-  width: 100%;
-  height: 310px;
-}
-
-.chart-callout {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 14px;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background-color: rgba(147, 197, 253, 0.08);
-  border: 1px solid rgba(147, 197, 253, 0.25);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-/* Next Stage Banner */
-.next-stage-card {
-  border-color: var(--emerald-border);
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(16, 185, 129, 0.03));
-  text-align: center;
-}
-
-.bottom-actions {
-  display: flex;
-  justify-content: center;
-  margin-top: 16px;
-}
-
-.reset-btn {
-  padding: 10px 20px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.reset-btn:hover {
-  color: var(--text);
-  border-color: rgba(255,255,255,0.28);
-}
-
 @media (max-width: 720px) {
-  .hero { flex-direction: column-reverse; align-items: flex-start; }
-  .clinical-emblem { width: 76px; height: 76px; border-radius: 20px; }
-  .clinical-emblem svg { width: 44px; height: 44px; }
-  .preset-grid { grid-template-columns: 1fr; }
-  .control-bar { grid-template-columns: 1fr; }
-  .bottle-box { text-align: left; padding-left: 0; border-left: none; padding-top: 14px; border-top: 1px solid var(--border-subtle); }
-  .metrics-grid { grid-template-columns: 1fr; }
-  .visual-bars { grid-template-columns: 1fr; }
+  .landing-card { padding: 32px 24px; }
+  .hero-top { flex-direction: column-reverse; align-items: flex-start; gap: 20px; }
+  .clinical-emblem { width: 88px; height: 88px; border-radius: 22px; }
+  .clinical-emblem svg { width: 52px; height: 52px; }
+  .snapshot-grid { grid-template-columns: 1fr; }
+  .roadmap { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
 <main>
 
-  <!-- Immediate Stage Navigation (Always Accessible) -->
-  <nav class="top-nav" aria-label="Simulation stages">
+  <!-- Minimal Presentation Nav -->
+  <nav class="top-nav" aria-label="Simulation navigation">
     <div class="stage-pills">
       <span class="stage-pill current">
         <span class="pulse-dot"></span>
-        STAGE 1 · PRICING
+        CASE INTRO
       </span>
-      <a href="activity2.html" class="stage-pill next-jump">
-        STAGE 2 · MONOPOLY &amp; LAW →
-      </a>
+      <a href="activity1.html" class="stage-pill jump">STAGE 1 · PRICING</a>
+      <a href="activity2.html" class="stage-pill jump">STAGE 2 · MONOPOLY &amp; LAW</a>
     </div>
   </nav>
 
-  <!-- Hero with Theranos-inspired clinical geometric motif -->
-  <header class="hero">
-    <div class="hero-text">
-      <div class="eyebrow">Monopoly Economics · 2015 Case</div>
-      <h1>Daraprim<span>.</span></h1>
-      <p class="hero-sub">You own the only life-saving drug for toxoplasmosis. Set the price per pill and see why monopolies raise prices when patients have no choice.</p>
-    </div>
-    <div class="clinical-emblem" aria-hidden="true">
-      <svg viewBox="0 0 64 64" fill="none">
-        <!-- Geometric hexagon + capsule + drop motif -->
-        <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="rgba(52,211,153,0.45)" stroke-width="1.5" fill="rgba(16,185,129,0.06)"/>
-        <rect x="22" y="15" width="20" height="34" rx="10" stroke="#f5f5f7" stroke-width="2"/>
-        <line x1="22" y1="32" x2="42" y2="32" stroke="#34d399" stroke-width="2"/>
-        <circle cx="32" cy="23.5" r="3" fill="#34d399"/>
-      </svg>
-    </div>
-  </header>
-
-  <!-- STEP 1: Choose Price & Lock In -->
-  <section class="glass-card active-step" id="step1Card">
-    <div class="step-header">
-      <div class="step-badge" id="step1Badge">1</div>
-      <h2 class="step-title">Choose a price &amp; lock it in</h2>
+  <!-- Main Landing Card -->
+  <section class="landing-card">
+    <div class="hero-top">
+      <div class="hero-text">
+        <div class="eyebrow">Interactive Presentation · 2015 Case Study</div>
+        <h1>Daraprim<span>.</span></h1>
+        <p class="hero-sub">One drug. Zero legal substitutes. Step into the boardroom and test how monopoly power and inelastic demand collide.</p>
+      </div>
+      <div class="clinical-emblem" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none">
+          <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="rgba(52,211,153,0.45)" stroke-width="1.5" fill="rgba(16,185,129,0.06)"/>
+          <rect x="22" y="15" width="20" height="34" rx="10" stroke="#f5f5f7" stroke-width="2"/>
+          <line x1="22" y1="32" x2="42" y2="32" stroke="#34d399" stroke-width="2"/>
+          <circle cx="32" cy="23.5" r="3" fill="#34d399"/>
+        </svg>
+      </div>
     </div>
 
-    <!-- Illusion of Choice: 3 High-Contrast Preset Cards -->
-    <div class="preset-grid">
-      <button type="button" class="choice-tile" data-price="13.5" onclick="setPrice(13.5)">
-        <span class="choice-tag">Old Price (2015)</span>
-        <span class="choice-price">$13.50</span>
-      </button>
-      <button type="button" class="choice-tile" data-price="250" onclick="setPrice(250)">
-        <span class="choice-tag">Moderate Hike</span>
-        <span class="choice-price">$250</span>
-      </button>
-      <button type="button" class="choice-tile active" data-price="750" onclick="setPrice(750)">
-        <span class="choice-tag">Turing Monopoly Price</span>
-        <span class="choice-price">$750</span>
-      </button>
+    <!-- High-Contrast Case Snapshot -->
+    <div class="snapshot-grid">
+      <div class="snapshot-tile">
+        <div class="snapshot-label">Overnight Hike</div>
+        <div class="snapshot-val val-mint">$13.50 → $750</div>
+        <div class="snapshot-sub">+5,456% per pill</div>
+      </div>
+      <div class="snapshot-tile">
+        <div class="snapshot-label">Demand Elasticity</div>
+        <div class="snapshot-val val-blue">PED = -0.10</div>
+        <div class="snapshot-sub">Highly inelastic</div>
+      </div>
+      <div class="snapshot-tile">
+        <div class="snapshot-label">Market Share</div>
+        <div class="snapshot-val val-red">100%</div>
+        <div class="snapshot-sub">Closed monopoly</div>
+      </div>
     </div>
 
-    <div class="control-bar">
-      <div>
-        <div class="price-readout-row">
-          <div class="price-readout" id="priceDisplay">$750.00</div>
-          <div class="per-pill-label">/ pill</div>
+    <!-- Quick Jump Roadmap -->
+    <div class="roadmap">
+      <a href="activity1.html" class="roadmap-item">
+        <span class="roadmap-num">1</span>
+        <div>
+          <div class="roadmap-title">Pricing Simulation</div>
+          <div class="roadmap-desc">Set the price per pill &amp; watch revenue vs. access</div>
         </div>
-        <input id="priceSlider" type="range" min="13.5" max="750" step="0.5" value="750" aria-label="Select selling price per pill">
-      </div>
-      <div class="bottle-box">
-        <div class="bottle-label">100-Pill Bottle</div>
-        <div class="bottle-val" id="bottlePrice">$75,000</div>
-      </div>
+      </a>
+      <a href="activity2.html" class="roadmap-item">
+        <span class="roadmap-num">2</span>
+        <div>
+          <div class="roadmap-title">Monopoly &amp; Law</div>
+          <div class="roadmap-desc">Test barriers to entry &amp; generic competition</div>
+        </div>
+      </a>
     </div>
 
-    <div class="big-cta-wrap">
-      <button class="primary-btn pulse-cta" id="actionButton" type="button" onclick="handleMainAction()">
-        <span>1. Lock Price &amp; See Economic Impact</span>
-        <span>→</span>
-      </button>
-    </div>
+    <!-- Primary Action -->
+    <a href="activity1.html" class="primary-btn" id="startBtn">
+      <span>Start Stage 1: Pricing Simulation</span>
+      <span>→</span>
+    </a>
+    <div class="key-hint">Tip: Press <strong>Enter</strong> or <strong>Space</strong> to launch Stage 1</div>
   </section>
 
-  <!-- STEP 2: Economic Concepts & Results -->
-  <div id="results" class="results">
-
-    <!-- Unmistakable Economic Lesson Banner -->
-    <section class="concept-banner">
-      <span class="concept-kicker" id="conceptTag">CORE CONCEPT: INELASTIC DEMAND</span>
-      <h2 class="concept-headline" id="conceptHeadline"></h2>
-      <p class="concept-explanation" id="conceptExplanation"></p>
-    </section>
-
-    <!-- 3 Key Numbers -->
-    <section class="glass-card">
-      <div class="step-header">
-        <div class="step-badge">2</div>
-        <h2 class="step-title">The Trade-Off: Revenue vs. Patients</h2>
-      </div>
-
-      <div class="metrics-grid">
-        <div class="metric-tile">
-          <div class="metric-concept-tag">Total Revenue (P × Q)</div>
-          <div class="metric-val val-mint" id="metricRevenue">$18.00M</div>
-          <div class="metric-sub" id="revenueChange">+3,604% vs. $13.50</div>
-        </div>
-        <div class="metric-tile">
-          <div class="metric-concept-tag">Quantity Demanded (Q)</div>
-          <div class="metric-val" id="metricVolume">24,000</div>
-          <div class="metric-sub" id="volumeChange">-33.3% pills sold</div>
-        </div>
-        <div class="metric-tile">
-          <div class="metric-concept-tag">Patients Priced Out</div>
-          <div class="metric-val val-red" id="pricedOut">727</div>
-          <div class="metric-sub" id="accessSub">66.7% still have access</div>
-        </div>
-      </div>
-
-      <!-- Visual Bars so even non-English readers see Revenue UP / Access DOWN -->
-      <div class="visual-bars">
-        <div class="bar-card">
-          <div class="bar-header">
-            <span>REVENUE GAIN</span>
-            <span class="val-mint" id="revBarLabel">37.0×</span>
-          </div>
-          <div class="bar-track">
-            <div class="bar-fill" id="revBarFill" style="width: 100%; background-color: var(--mint);"></div>
-          </div>
-        </div>
-        <div class="bar-card">
-          <div class="bar-header">
-            <span>PATIENT ACCESS</span>
-            <span class="val-blue" id="accBarLabel">66.7%</span>
-          </div>
-          <div class="bar-track">
-            <div class="bar-fill" id="accBarFill" style="width: 66.7%; background-color: var(--blue);"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Steep Inelastic Demand Curve -->
-    <section class="glass-card">
-      <div class="step-header">
-        <div class="step-badge">3</div>
-        <h2 class="step-title">Why the Curve Is So Steep: Price Elasticity (PED = -0.10)</h2>
-      </div>
-      <div class="chart-container">
-        <canvas id="chart" role="img" aria-label="Inelastic demand curve showing price versus pills sold"></canvas>
-      </div>
-      <div class="chart-callout">
-        <span>|PED| = 0.10 &lt; 1 &nbsp;→&nbsp; <strong>Inelastic Demand</strong></span>
-        <span style="color: var(--blue);">A 5,456% price hike only cut demand by 33%</span>
-      </div>
-    </section>
-
-    <!-- Stage 2 CTA -->
-    <section class="glass-card next-stage-card">
-      <h2 class="step-title" style="margin-bottom: 8px;">Ready for Stage 2: Competition &amp; Monopoly Power</h2>
-      <p class="hero-sub" style="margin: 0 auto 22px;">What happens when generic rivals try to enter the market and undercut your price?</p>
-      <a href="activity2.html" class="primary-btn pulse-cta">
-        <span>Continue to Stage 2</span>
-        <span>→</span>
-      </a>
-      <div class="bottom-actions">
-        <button type="button" class="reset-btn" onclick="resetSimulation()">↺ Test Another Price</button>
-      </div>
-    </section>
-
-  </div>
 </main>
 
 <script>
-const P0 = 13.5;
-const Q0 = 36000;
-const P1 = 750;
-const Q1 = 24000;
-const PILLS_PER_PATIENT = 16.5;
-const elasticity = Math.log(Q1 / Q0) / Math.log(P1 / P0); // -0.1008 (Highly Inelastic)
-
-const slider = document.getElementById("priceSlider");
-const canvas = document.getElementById("chart");
-const ctx = canvas.getContext("2d");
-
-let locked = false;
-let selectedPrice = 750;
-
-function demand(price) {
-  return Q0 * Math.pow(price / P0, elasticity);
-}
-
-function formatWholeMoney(n) {
-  return "$" + n.toLocaleString("en-US", { maximumFractionDigits: 0 });
-}
-
-function formatPillPrice(n) {
-  return Number.isInteger(n) ? "$" + n.toLocaleString("en-US") : "$" + n.toFixed(2);
-}
-
-function formatCompactMoney(n) {
-  if (n >= 1000000) return "$" + (n / 1000000).toFixed(2) + "M";
-  if (n >= 1000) return "$" + (n / 1000).toFixed(1) + "K";
-  return formatWholeMoney(n);
-}
-
-function updateSliderFill(price) {
-  const pct = ((price - P0) / (P1 - P0)) * 100;
-  slider.style.background = `linear-gradient(90deg, var(--emerald) ${pct}%, rgba(255,255,255,0.16) ${pct}%)`;
-}
-
-function syncPresetTiles(currentPrice) {
-  document.querySelectorAll(".choice-tile").forEach(btn => {
-    const presetVal = Number(btn.dataset.price);
-    btn.classList.toggle("active", Math.abs(presetVal - currentPrice) < 0.01);
-  });
-}
-
-function setPrice(price) {
-  if (locked) return;
-  slider.value = price;
-  updatePriceDisplay();
-}
-
-function updatePriceDisplay() {
-  const price = Number(slider.value);
-  document.getElementById("priceDisplay").textContent = "$" + price.toFixed(2);
-  document.getElementById("bottlePrice").textContent = formatWholeMoney(price * 100);
-  updateSliderFill(price);
-  syncPresetTiles(price);
-}
-
-// Single-click flow: Locks decision AND immediately reveals economic concepts
-function handleMainAction() {
-  if (locked) return;
-  selectedPrice = Number(slider.value);
-  locked = true;
-
-  slider.disabled = true;
-  document.querySelectorAll(".choice-tile").forEach(btn => btn.disabled = true);
-
-  const step1Card = document.getElementById("step1Card");
-  step1Card.classList.remove("active-step");
-
-  const step1Badge = document.getElementById("step1Badge");
-  step1Badge.textContent = "✓";
-  step1Badge.classList.add("done");
-
-  const btn = document.getElementById("actionButton");
-  btn.disabled = true;
-  btn.classList.remove("pulse-cta");
-  btn.classList.add("committed");
-  btn.innerHTML = `<span>Price Locked at ${formatPillPrice(selectedPrice)} / pill</span><span>✓</span>`;
-
-  updateResults();
-
-  const resultsEl = document.getElementById("results");
-  resultsEl.classList.add("visible");
-
-  requestAnimationFrame(() => {
-    drawChart(selectedPrice);
-    resultsEl.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-}
-
-function updateResults() {
-  const price = selectedPrice;
-  const volume = demand(price);
-  const revenue = price * volume;
-  const baselineRevenue = P0 * Q0;
-  const baselinePatients = Q0 / PILLS_PER_PATIENT;
-  const patients = volume / PILLS_PER_PATIENT;
-  const pricedOut = Math.max(0, baselinePatients - patients);
-  const revenuePct = (revenue / baselineRevenue - 1) * 100;
-  const volumePct = (volume / Q0 - 1) * 100;
-  const accessPct = (volume / Q0) * 100;
-  const revMultiplier = revenue / baselineRevenue;
-
-  document.getElementById("metricRevenue").textContent = formatCompactMoney(revenue);
-  document.getElementById("revenueChange").textContent =
-    (revenuePct >= 0 ? "+" : "") + Math.round(revenuePct).toLocaleString("en-US") + "% vs. $13.50";
-
-  document.getElementById("metricVolume").textContent = Math.round(volume).toLocaleString("en-US");
-  document.getElementById("volumeChange").textContent =
-    (volumePct >= 0 ? "+" : "") + volumePct.toFixed(1) + "% pills sold";
-
-  document.getElementById("pricedOut").textContent = Math.round(pricedOut).toLocaleString("en-US");
-  document.getElementById("accessSub").textContent = accessPct.toFixed(1) + "% still have access";
-
-  // Visual bars
-  document.getElementById("revBarLabel").textContent = revMultiplier.toFixed(1) + "×";
-  document.getElementById("revBarFill").style.width = Math.min(100, (revMultiplier / 37.04) * 100) + "%";
-  document.getElementById("accBarLabel").textContent = accessPct.toFixed(1) + "%";
-  document.getElementById("accBarFill").style.width = accessPct + "%";
-
-  // Blunt, unmistakable economic concept explanation
-  const headline = document.getElementById("conceptHeadline");
-  const explanation = document.getElementById("conceptExplanation");
-
-  if (price <= 15) {
-    headline.textContent = "Baseline Pricing Leaves Monopoly Profit on the Table";
-    explanation.innerHTML =
-      "At <strong>" + formatPillPrice(price) + "</strong>, all 36,000 pills are sold, but you only make <strong>" +
-      formatCompactMoney(revenue) + "</strong>. Because Daraprim has <strong>Price Inelastic Demand (PED = -0.10)</strong> and <strong>zero substitutes</strong>, patients must buy it to survive—meaning a massive price hike increases total revenue.";
-  } else {
-    headline.textContent = "Inelastic Demand + Monopoly = Massive Profit from Price Hikes";
-    explanation.innerHTML =
-      "Because Daraprim treats a life-threatening infection and has <strong>no legal substitutes</strong>, demand is <strong>price inelastic (PED = -0.10)</strong>. Raising the price to <strong>" +
-      formatPillPrice(price) + "</strong> drives your revenue up by <strong>" + Math.round(revenuePct).toLocaleString("en-US") +
-      "%</strong> to <strong>" + formatCompactMoney(revenue) + "</strong>, even though <strong>" +
-      Math.round(pricedOut).toLocaleString("en-US") + " patients</strong> are priced out.";
+// Keyboard shortcut for smooth presenting
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    window.location.href = "activity1.html";
   }
-}
-
-function drawChart(pricePoint) {
-  const dpr = window.devicePixelRatio || 1;
-  const rect = canvas.getBoundingClientRect();
-  const width = Math.max(300, Math.floor(rect.width));
-  const height = Math.max(240, Math.floor(rect.height));
-
-  canvas.width = width * dpr;
-  canvas.height = height * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  const left = 58;
-  const right = 26;
-  const top = 24;
-  const bottom = 44;
-  const plotW = width - left - right;
-  const plotH = height - top - bottom;
-
-  const toX = q => left + (q / 40000) * plotW;
-  const toY = p => top + ((800 - p) / 800) * plotH;
-
-  ctx.clearRect(0, 0, width, height);
-  ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
-
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
-  ctx.lineWidth = 1;
-  ctx.fillStyle = "#71717a";
-
-  for (let q = 0; q <= 40000; q += 10000) {
-    const x = toX(q);
-    ctx.beginPath();
-    ctx.moveTo(x, top);
-    ctx.lineTo(x, height - bottom);
-    ctx.stroke();
-    ctx.textAlign = "center";
-    ctx.fillText((q / 1000) + "K", x, height - bottom + 18);
-  }
-
-  for (let p = 0; p <= 800; p += 200) {
-    const y = toY(p);
-    ctx.beginPath();
-    ctx.moveTo(left, y);
-    ctx.lineTo(width - right, y);
-    ctx.stroke();
-    ctx.textAlign = "right";
-    ctx.fillText("$" + p, left - 10, y + 4);
-  }
-
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#a1a1aa";
-  ctx.fillText("Quantity Demanded (Pills / Year)", left + plotW / 2, height - 6);
-
-  // Shaded Revenue Rectangle (Price * Quantity)
-  const qSelected = demand(pricePoint);
-  const sx = toX(qSelected);
-  const sy = toY(pricePoint);
-  ctx.fillStyle = "rgba(16, 185, 129, 0.10)";
-  ctx.fillRect(left, sy, sx - left, (height - bottom) - sy);
-
-  // Steep Inelastic Demand Curve
-  ctx.strokeStyle = "#93c5fd";
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  for (let i = 0; i <= 240; i++) {
-    const p = P0 + ((P1 - P0) * i) / 240;
-    const q = demand(p);
-    if (i === 0) ctx.moveTo(toX(q), toY(p));
-    else ctx.lineTo(toX(q), toY(p));
-  }
-  ctx.stroke();
-
-  // Reference endpoints
-  function drawRef(p, q, label, ox, oy) {
-    const x = toX(q);
-    const y = toY(p);
-    ctx.fillStyle = "#93c5fd";
-    ctx.beginPath();
-    ctx.arc(x, y, 4.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#a1a1aa";
-    ctx.textAlign = ox < 0 ? "right" : "left";
-    ctx.fillText(label, x + ox, y + oy);
-  }
-
-  drawRef(13.5, 36000, "$13.50 (36K)", -8, -8);
-  drawRef(750, 24000, "$750 (24K)", 8, 4);
-
-  // Selected Point
-  ctx.save();
-  ctx.setLineDash([4, 4]);
-  ctx.strokeStyle = "rgba(52, 211, 153, 0.75)";
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(left, sy);
-  ctx.lineTo(sx, sy);
-  ctx.lineTo(sx, height - bottom);
-  ctx.stroke();
-  ctx.restore();
-
-  ctx.fillStyle = "rgba(52, 211, 153, 0.25)";
-  ctx.beginPath();
-  ctx.arc(sx, sy, 12, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = "#34d399";
-  ctx.beginPath();
-  ctx.arc(sx, sy, 6, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = "#34d399";
-  ctx.textAlign = "left";
-  ctx.fillText("YOU: " + formatPillPrice(pricePoint), left + 10, Math.max(top + 14, sy - 8));
-}
-
-function resetSimulation() {
-  locked = false;
-  slider.disabled = false;
-  document.querySelectorAll(".choice-tile").forEach(btn => btn.disabled = false);
-
-  const step1Card = document.getElementById("step1Card");
-  step1Card.classList.add("active-step");
-
-  const step1Badge = document.getElementById("step1Badge");
-  step1Badge.textContent = "1";
-  step1Badge.classList.remove("done");
-
-  const btn = document.getElementById("actionButton");
-  btn.disabled = false;
-  btn.classList.add("pulse-cta");
-  btn.classList.remove("committed");
-  btn.innerHTML = `<span>1. Lock Price &amp; See Economic Impact</span><span>→</span>`;
-
-  document.getElementById("results").classList.remove("visible");
-  updatePriceDisplay();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-slider.addEventListener("input", updatePriceDisplay);
-window.addEventListener("resize", () => {
-  if (locked) drawChart(selectedPrice);
 });
-
-updatePriceDisplay();
 </script>
 </body>
 </html>
