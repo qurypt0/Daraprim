@@ -540,6 +540,22 @@ input[type="range"]:disabled {
 .val-red { color: var(--red); }
 .val-blue { color: var(--blue); }
 
+/* Methodology / MR=MC Disclaimer */
+.disclaimer-box {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.disclaimer-box strong {
+  color: var(--text);
+}
+
 /* Visual Comparison Bars (No-English-Needed Graphic) */
 .visual-bars {
   display: grid;
@@ -655,6 +671,7 @@ canvas {
   <!-- Immediate Stage Navigation (Always Accessible) -->
   <nav class="top-nav" aria-label="Simulation stages">
     <div class="stage-pills">
+      <a href="index.html" class="stage-pill next-jump">← INTRO</a>
       <span class="stage-pill current">
         <span class="pulse-dot"></span>
         STAGE 1 · PRICING
@@ -783,6 +800,10 @@ canvas {
             <div class="bar-fill" id="accBarFill" style="width: 66.7%; background-color: var(--blue);"></div>
           </div>
         </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Economic Model Note (MR = MC vs. Revenue):</strong> In standard microeconomics, profit-maximizing firms produce where <strong>Marginal Revenue (MR) = Marginal Cost (MC)</strong>. Because exact per-pill marginal cost (MC) is not public information—and manufacturing cost per pill is small relative to monopoly prices—this activity uses <strong>maximizing Total Revenue (P × Q)</strong> as a practical stand-in to show the similar upward pricing pull of inelastic demand.
       </div>
     </section>
 
