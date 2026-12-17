@@ -27,6 +27,7 @@
   --blue: #93c5fd;
   --blue-soft: rgba(147, 197, 253, 0.15);
   --blue-border: rgba(147, 197, 253, 0.45);
+  --amber: #fbbf24;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
 }
 
@@ -406,6 +407,12 @@ h1 span {
   transform: none;
 }
 
+.choice-card:disabled.selected-tier,
+.choice-card:disabled.selected-flat {
+  cursor: default;
+  transform: none;
+}
+
 .choice-tag {
   display: inline-block;
   padding: 4px 10px;
@@ -611,57 +618,105 @@ h1 span {
 .val-mint { color: var(--mint); }
 .val-red { color: var(--red); }
 .val-blue { color: var(--blue); }
+.val-amber { color: var(--amber); }
 
-/* Tier Breakdown Bars */
-.tier-panel {
+/* Revenue Rectangles Graph Card */
+.graph-card {
   margin-top: 20px;
-  padding: 20px;
-  border-radius: 20px;
+  padding: 22px;
+  border-radius: 22px;
   background-color: var(--glass-inset);
   border: 1px solid var(--border-subtle);
 }
 
-.tier-row {
-  display: grid;
-  grid-template-columns: 200px 1fr 120px;
+.graph-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.graph-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.graph-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.rect-legend {
+  display: flex;
   gap: 14px;
-  align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.tier-row:last-child {
-  border-bottom: none;
-}
-
-.tier-name {
-  font-size: 13px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  font-size: 12px;
   font-weight: 700;
 }
 
-.tier-sub {
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-secondary);
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.chart-container {
+  width: 100%;
+  border-radius: 18px;
+  padding: 14px 10px 8px;
+  background-color: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-subtle);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 320px;
+}
+
+.rect-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.rect-stat {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+}
+
+.rect-stat-name {
   font-size: 11px;
-  color: var(--text-tertiary);
+  font-weight: 700;
+  color: var(--text-secondary);
 }
 
-.bar-track {
-  height: 14px;
-  border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.07);
-  overflow: hidden;
-}
-
-.bar-fill {
-  height: 100%;
-  border-radius: 999px;
-  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.tier-price {
-  text-align: right;
-  font-size: 14px;
+.rect-stat-rev {
+  margin-top: 4px;
+  font-size: 16px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+}
+
+.rect-stat-dims {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-tertiary);
 }
 
 .chart-callout {
@@ -711,8 +766,7 @@ h1 span {
   .situation-grid { grid-template-columns: 1fr; }
   .choice-grid { grid-template-columns: 1fr; }
   .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-  .tier-row { grid-template-columns: 1fr auto; }
-  .bar-track { grid-column: 1 / -1; }
+  .rect-breakdown-grid { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
 </head>
@@ -833,7 +887,7 @@ h1 span {
       <div class="stage-divider-tag">Part 3 · The Result</div>
       <div class="step-header">
         <div class="step-badge done" id="badge3">3</div>
-        <h2 class="step-title">The Result: Real Prices, Access &amp; Surplus</h2>
+        <h2 class="step-title">The Result: Revenue Rectangles (Price × Quantity)</h2>
       </div>
 
       <div class="concept-banner" id="conceptBanner">
@@ -844,34 +898,47 @@ h1 span {
 
       <div class="metrics-grid">
         <div class="metric-tile">
+          <div class="metric-label">Total Revenue (All Boxes)</div>
+          <div class="metric-val val-mint" id="mTotalRev">$13.79M</div>
+          <div class="metric-sub" id="mTotalRevSub">Sum of all rectangle areas</div>
+        </div>
+        <div class="metric-tile">
           <div class="metric-label">Poor Hospital Price</div>
           <div class="metric-val val-mint" id="mPoorPill">$0.01</div>
           <div class="metric-sub" id="mPoorBottle">$1.00 / 100-pill bottle</div>
         </div>
         <div class="metric-tile">
-          <div class="metric-label">Private List Price</div>
-          <div class="metric-val val-red" id="mPrivPill">$750.00</div>
-          <div class="metric-sub">$75,000 / 100-pill bottle</div>
-        </div>
-        <div class="metric-tile">
           <div class="metric-label">Price Ratio</div>
           <div class="metric-val val-blue" id="mRatio">75,000×</div>
-          <div class="metric-sub" id="mRatioSub">Private vs. 340B hospital</div>
+          <div class="metric-sub" id="mRatioSub">$750 vs. $0.01 per pill</div>
         </div>
         <div class="metric-tile">
-          <div class="metric-label">Patient Access</div>
-          <div class="metric-val val-mint" id="mAccess">High</div>
-          <div class="metric-sub" id="mAccessSub">Low-income clinics served</div>
+          <div class="metric-label">Total Pills Sold</div>
+          <div class="metric-val val-amber" id="mTotalQty">24,000</div>
+          <div class="metric-sub" id="mTotalQtySub">Across all buyer groups</div>
         </div>
       </div>
 
-      <!-- Visual Price Tier Breakdown -->
-      <div class="tier-panel" id="tierPanel"></div>
+      <!-- Revenue Rectangles Canvas Graph -->
+      <div class="graph-card">
+        <div class="graph-header">
+          <h3 class="graph-title">Revenue Rectangles Graph: Height = Price ($/Pill) × Width = Pills Sold</h3>
+          <span class="graph-sub" id="graphSubtitle">Each rectangle's area equals Revenue = P × Q</span>
+        </div>
+
+        <div class="rect-legend" id="rectLegend"></div>
+
+        <div class="chart-container">
+          <canvas id="revRectCanvas" role="img" aria-label="Graph showing revenue rectangles by buyer group"></canvas>
+        </div>
+
+        <div class="rect-breakdown-grid" id="rectBreakdownGrid"></div>
+      </div>
 
       <div class="chart-callout" id="chartCallout"></div>
 
       <div class="source-note">
-        <strong>Real-World Figures:</strong> In 2015–2016 public reporting and U.S. House Oversight testimony, Turing's Daraprim list price was <strong>$750/pill ($75,000/bottle)</strong>, eligible <strong>340B safety-net/public health hospitals</strong> paid <strong>"penny pricing" of $0.01/pill ($1/bottle)</strong>, select reduced-price programs paid <strong>$22.16/pill ($2,216.26/bottle)</strong>, and in November 2015 Turing announced hospital discounts of <strong>up to 50% ($375/pill)</strong> while keeping the $750 list price.
+        <strong>Real-World Figures &amp; Model Note:</strong> In 2015–2016 public reporting and U.S. House Oversight testimony, Turing's list price was <strong>$750/pill ($75,000/bottle)</strong>, eligible <strong>340B safety-net/public health hospitals</strong> paid <strong>$0.01/pill ($1.00/bottle)</strong>, select reduced-price programs paid <strong>$22.16/pill ($2,216.26/bottle)</strong>, and hospital discounts reached <strong>up to 50% ($375/pill)</strong>. Segment pill volumes below illustrate how total revenue (<strong>P × Q</strong>) splits across buyer tiers.
       </div>
 
       <div class="reset-wrap">
@@ -885,6 +952,58 @@ h1 span {
 <script>
 let strategy = null;
 let committed = false;
+
+const canvas = document.getElementById("revRectCanvas");
+const ctx = canvas.getContext("2d");
+
+// Illustrative 24,000-pill market split using real Turing price tiers:
+// Height = Price ($/pill), Width = Pills (Q), Area = Price * Quantity
+const TIER_SEGMENTS = [
+  {
+    id: "private",
+    label: "Private Insurers",
+    short: "Private",
+    price: 750.00,
+    bottle: "$75,000",
+    qty: 14000,
+    color: "#f87171",
+    fill: "rgba(248, 113, 113, 0.24)",
+    note: "Full $750 list price"
+  },
+  {
+    id: "hospital",
+    label: "Discounted Hospitals",
+    short: "Hospitals",
+    price: 375.00,
+    bottle: "$37,500",
+    qty: 4000,
+    color: "#93c5fd",
+    fill: "rgba(147, 197, 253, 0.24)",
+    note: "Up to 50% off ($375/pill)"
+  },
+  {
+    id: "public",
+    label: "Public Programs",
+    short: "Public",
+    price: 22.16,
+    bottle: "$2,216.26",
+    qty: 3500,
+    color: "#fbbf24",
+    fill: "rgba(251, 191, 36, 0.24)",
+    note: "$22.16/pill tier"
+  },
+  {
+    id: "safetyNet",
+    label: "340B Poor Hospitals",
+    short: "340B Poor",
+    price: 0.01,
+    bottle: "$1.00",
+    qty: 2500,
+    color: "#34d399",
+    fill: "rgba(52, 211, 153, 0.28)",
+    note: "$0.01/pill ($1 bottle)"
+  }
+];
 
 function scrollToSection(id) {
   const el = document.getElementById(id);
@@ -948,129 +1067,195 @@ function commitDecision() {
 
   updateView();
   requestAnimationFrame(() => {
+    drawRevenueRectangles();
     resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 }
 
+function formatCompactMoney(n) {
+  if (n >= 1000000) return "$" + (n / 1000000).toFixed(2) + "M";
+  if (n >= 1000) return "$" + (n / 1000).toFixed(1) + "K";
+  return "$" + n.toFixed(2);
+}
+
+function getActiveRectangles() {
+  if (strategy === "tier") {
+    return TIER_SEGMENTS.map(seg => ({
+      ...seg,
+      effectivePrice: seg.price,
+      rev: seg.price * seg.qty
+    }));
+  }
+  // Flat $750 model: price-sensitive/safety-net segments drop off as price is uniform at $750
+  return TIER_SEGMENTS.map(seg => {
+    const qty = seg.id === "private" ? 14000 : (seg.id === "hospital" ? 1800 : 0);
+    return {
+      ...seg,
+      effectivePrice: 750.00,
+      qty,
+      rev: 750.00 * qty
+    };
+  });
+}
+
 function updateView() {
+  const rects = getActiveRectangles();
+  const totalRev = rects.reduce((sum, r) => sum + r.rev, 0);
+  const totalQty = rects.reduce((sum, r) => sum + r.qty, 0);
+
   const banner = document.getElementById("conceptBanner");
   const kicker = document.getElementById("conceptKicker");
   const headline = document.getElementById("conceptHeadline");
   const explanation = document.getElementById("conceptExplanation");
+  const mTotalRev = document.getElementById("mTotalRev");
   const mPoorPill = document.getElementById("mPoorPill");
   const mPoorBottle = document.getElementById("mPoorBottle");
   const mRatio = document.getElementById("mRatio");
   const mRatioSub = document.getElementById("mRatioSub");
-  const mAccess = document.getElementById("mAccess");
-  const mAccessSub = document.getElementById("mAccessSub");
-  const tierPanel = document.getElementById("tierPanel");
+  const mTotalQty = document.getElementById("mTotalQty");
+  const legend = document.getElementById("rectLegend");
+  const breakdown = document.getElementById("rectBreakdownGrid");
   const callout = document.getElementById("chartCallout");
+
+  mTotalRev.textContent = formatCompactMoney(totalRev);
+  mTotalQty.textContent = totalQty.toLocaleString("en-US");
+
+  legend.innerHTML = rects.map(r => `
+    <span class="legend-item">
+      <span class="legend-swatch" style="background:${r.color};"></span>
+      <span>${r.short} ($${r.effectivePrice.toFixed(2)})</span>
+    </span>
+  `).join("");
+
+  breakdown.innerHTML = rects.map(r => `
+    <div class="rect-stat">
+      <div class="rect-stat-name" style="color:${r.color};">${r.short}</div>
+      <div class="rect-stat-rev">${formatCompactMoney(r.rev)}</div>
+      <div class="rect-stat-dims">$${r.effectivePrice.toFixed(2)} × ${r.qty.toLocaleString("en-US")} pills</div>
+    </div>
+  `).join("");
 
   if (strategy === "tier") {
     banner.classList.remove("flat-banner");
     kicker.textContent = "THE RESULT · THIRD-DEGREE PRICE DISCRIMINATION";
-    headline.textContent = "Private Insurers Paid $750/Pill While Safety-Net Hospitals Paid $0.01/Pill";
+    headline.textContent = "Stacked Revenue Rectangles: $750 Down to $0.01/Pill";
     explanation.innerHTML =
-      "Turing charged the <strong>exact same pill</strong> at completely different prices based on each buyer's ability to pay. Eligible safety-net hospitals paid <strong>$1.00 per 100-pill bottle ($0.01 per pill)</strong>, while private insurers faced the <strong>$750.00/pill ($75,000 bottle)</strong> list price—a <strong>75,000×</strong> spread.";
+      "Each colored rectangle is <strong>Revenue = Price × Quantity</strong> for a different buyer group. Private insurers sit at the tall <strong>$750/pill</strong> tier, while 340B poor hospitals pay <strong>$0.01/pill ($1.00 bottle)</strong>—keeping safety-net clinics supplied without cutting the $750 list price.";
 
     mPoorPill.textContent = "$0.01";
     mPoorPill.className = "metric-val val-mint";
     mPoorBottle.textContent = "$1.00 / 100-pill bottle";
     mRatio.textContent = "75,000×";
     mRatioSub.textContent = "$750 vs. $0.01 per pill";
-    mAccess.textContent = "Segmented";
-    mAccess.className = "metric-val val-mint";
-    mAccessSub.textContent = "340B hospitals protected";
 
-    tierPanel.innerHTML = `
-      <div class="tier-row">
-        <div>
-          <div class="tier-name">Private Insurers (List Price)</div>
-          <div class="tier-sub">$75,000 per 100-pill bottle</div>
-        </div>
-        <div class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--red);"></div></div>
-        <div class="tier-price val-red">$750.00 / pill</div>
-      </div>
-      <div class="tier-row">
-        <div>
-          <div class="tier-name">Hospital Discount (Up to 50%)</div>
-          <div class="tier-sub">$37,500 per 100-pill bottle (Nov 2015)</div>
-        </div>
-        <div class="bar-track"><div class="bar-fill" style="width: 50%; background: var(--blue);"></div></div>
-        <div class="tier-price val-blue">$375.00 / pill</div>
-      </div>
-      <div class="tier-row">
-        <div>
-          <div class="tier-name">Reduced-Price Programs</div>
-          <div class="tier-sub">$2,216.26 per 100-pill bottle</div>
-        </div>
-        <div class="bar-track"><div class="bar-fill" style="width: 6%; background: var(--blue);"></div></div>
-        <div class="tier-price val-blue">$22.16 / pill</div>
-      </div>
-      <div class="tier-row">
-        <div>
-          <div class="tier-name">340B Safety-Net Hospitals</div>
-          <div class="tier-sub">$1.00 per 100-pill bottle (penny pricing)</div>
-        </div>
-        <div class="bar-track"><div class="bar-fill" style="width: 1.5%; background: var(--mint);"></div></div>
-        <div class="tier-price val-mint">$0.01 / pill</div>
-      </div>
-    `;
-
-    callout.innerHTML = "<strong>Economics Takeaway:</strong> Separating buyers by willingness to pay lets a monopolist keep <strong>$750</strong> from insurers (capturing consumer surplus) while keeping low-income 340B hospitals supplied at <strong>$0.01/pill</strong>.";
+    callout.innerHTML = "<strong>Graph Reading:</strong> Taller bars = higher price per pill; wider bars = more pills sold. The <strong>area</strong> of each rectangle equals that group's revenue.";
   } else {
     banner.classList.add("flat-banner");
-    kicker.textContent = "THE RESULT · UNIFORM PRICING (NO DISCOUNTS)";
-    headline.textContent = "One Flat $750 Price Locks Out Low-Budget Hospitals Completely";
+    kicker.textContent = "THE RESULT · SINGLE UNIFORM PRICE ($750)";
+    headline.textContent = "One $750 Price Tier: High-Price Buyers Only, Poor Clinics Cut Off";
     explanation.innerHTML =
-      "Without tiered pricing, every hospital pays <strong>$750.00/pill ($75,000/bottle)</strong>. Public and safety-net clinics can't absorb that bill, creating massive <strong>deadweight loss</strong>—patients who could be treated for pennies go untreated.";
+      "Charging a single <strong>$750/pill</strong> price removes the lower-priced tiers. Private insurers still generate large revenue, but safety-net and lower-budget buyers drop out—shrinking total volume and creating <strong>deadweight loss</strong>.";
 
     mPoorPill.textContent = "$750.00";
     mPoorPill.className = "metric-val val-red";
     mPoorBottle.textContent = "$75,000 / 100-pill bottle";
     mRatio.textContent = "1×";
-    mRatioSub.textContent = "Everyone pays list price";
-    mAccess.textContent = "Severely Cut";
-    mAccess.className = "metric-val val-red";
-    mAccessSub.textContent = "Poor clinics priced out";
+    mRatioSub.textContent = "Flat $750 across tiers";
 
-    tierPanel.innerHTML = `
-      <div class="tier-row">
-        <div>
-          <div class="tier-name">Private Insurers</div>
-          <div class="tier-sub">$75,000 per 100-pill bottle</div>
-        </div>
-        <div class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--red);"></div></div>
-        <div class="tier-price val-red">$750.00 / pill</div>
-      </div>
-      <div class="tier-row">
-        <div>
-          <div class="tier-name">Standard Hospitals</div>
-          <div class="tier-sub">$75,000 per 100-pill bottle</div>
-        </div>
-        <div class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--red);"></div></div>
-        <div class="tier-price val-red">$750.00 / pill</div>
-      </div>
-      <div class="tier-row">
-        <div>
-          <div class="tier-name">Reduced-Price Programs</div>
-          <div class="tier-sub">$75,000 per 100-pill bottle</div>
-        </div>
-        <div class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--red);"></div></div>
-        <div class="tier-price val-red">$750.00 / pill</div>
-      </div>
-      <div class="tier-row">
-        <div>
-          <div class="tier-name">340B Safety-Net Hospitals</div>
-          <div class="tier-sub">$75,000 per 100-pill bottle</div>
-        </div>
-        <div class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--red);"></div></div>
-        <div class="tier-price val-red">$750.00 / pill</div>
-      </div>
-    `;
-
-    callout.innerHTML = "<strong>Economics Takeaway:</strong> Charging one flat monopoly price maximizes simplicity, but forces lower-income buyers out of the market and increases <strong>deadweight loss</strong>.";
+    callout.innerHTML = "<strong>Graph Reading:</strong> Without lower-price tiers, the 340B safety-net and public program rectangles shrink to zero volume.";
   }
+}
+
+function drawRevenueRectangles() {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const width = Math.max(300, Math.floor(rect.width));
+  const height = Math.max(250, Math.floor(rect.height));
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const left = 62;
+  const right = 24;
+  const top = 26;
+  const bottom = 46;
+  const plotW = width - left - right;
+  const plotH = height - top - bottom;
+
+  const maxQ = 25000;
+  const maxP = 800;
+
+  const toX = q => left + (q / maxQ) * plotW;
+  const toY = p => top + ((maxP - p) / maxP) * plotH;
+  const baseY = toY(0);
+
+  ctx.clearRect(0, 0, width, height);
+  ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif';
+
+  // Grid & axes
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
+  ctx.lineWidth = 1;
+  ctx.fillStyle = "#71717a";
+
+  for (let q = 0; q <= maxQ; q += 5000) {
+    const x = toX(q);
+    ctx.beginPath();
+    ctx.moveTo(x, top);
+    ctx.lineTo(x, baseY);
+    ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.fillText((q / 1000) + "K", x, baseY + 18);
+  }
+
+  for (let p = 0; p <= maxP; p += 200) {
+    const y = toY(p);
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.lineTo(width - right, y);
+    ctx.stroke();
+    ctx.textAlign = "right";
+    ctx.fillText("$" + p, left - 10, y + 4);
+  }
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#a1a1aa";
+  ctx.fillText("Quantity of Pills (Width = Pills Sold)", left + plotW / 2, height - 6);
+
+  // Draw adjacent revenue rectangles (Width = qty, Height = price -> Area = P * Q)
+  const rects = getActiveRectangles();
+  let cursorQ = 0;
+
+  rects.forEach(r => {
+    if (r.qty <= 0) return;
+    const x0 = toX(cursorQ);
+    const x1 = toX(cursorQ + r.qty);
+    const yTop = toY(Math.max(r.effectivePrice, 18)); // minimum visual band height so $0.01/340B stays visible
+    const rectW = Math.max(2, x1 - x0);
+    const rectH = Math.max(4, baseY - yTop);
+
+    ctx.fillStyle = r.fill;
+    ctx.fillRect(x0, yTop, rectW, rectH);
+
+    ctx.strokeStyle = r.color;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x0, yTop, rectW, rectH);
+
+    // Label inside or just above the rectangle
+    if (rectW >= 46) {
+      ctx.fillStyle = r.color;
+      ctx.textAlign = "center";
+      const labelY = rectH >= 38 ? yTop + 16 : Math.max(top + 12, yTop - 6);
+      const priceTag = r.effectivePrice < 1 ? "$" + r.effectivePrice.toFixed(2) : "$" + Math.round(r.effectivePrice);
+      ctx.fillText(`${r.short} (${priceTag})`, x0 + rectW / 2, labelY);
+      if (rectH >= 54) {
+        ctx.fillStyle = "#f5f5f7";
+        ctx.fillText(formatCompactMoney(r.rev), x0 + rectW / 2, yTop + 32);
+      }
+    }
+
+    cursorQ += r.qty;
+  });
 }
 
 function resetActivity() {
@@ -1099,6 +1284,10 @@ function resetActivity() {
   document.getElementById("stageResult").classList.remove("visible");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+window.addEventListener("resize", () => {
+  if (committed) drawRevenueRectangles();
+});
 </script>
 </body>
 </html>
