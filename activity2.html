@@ -1,3 +1,6 @@
+Here is the updated `activity2.html` with all **Legal / Illegal**, **Competition Act**, and **antitrust** spoiler labels removed from the intro, strategy cards, and button states—so your audience chooses based purely on the **economic strategy**, letting you reveal the legal consequences in your slideshow for maximum impact.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -266,10 +269,6 @@ h1 span {
   box-shadow: inset 0 1px 0 0 var(--specular), 0 24px 48px rgba(0, 0, 0, 0.38);
   backdrop-filter: blur(28px) saturate(165%);
   transition: opacity 0.25s ease, border-color 0.25s ease;
-}
-
-.stage-block.locked-stage {
-  opacity: 0.52;
 }
 
 .stage-block.active-stage {
@@ -839,7 +838,7 @@ canvas {
       <a href="activity1.html" class="stage-pill nav-link">← STAGE 1 · PRICING</a>
       <span class="stage-pill current">
         <span class="pulse-dot"></span>
-        STAGE 2 · COMPETITION ACT &amp; OLIGOPOLY
+        STAGE 2 · MARKET STRUCTURE
       </span>
     </div>
   </nav>
@@ -847,7 +846,7 @@ canvas {
   <!-- Hero -->
   <header class="hero">
     <div class="hero-text">
-      <div class="eyebrow">Activity 2 · Market Structure &amp; Competition Act</div>
+      <div class="eyebrow">Activity 2 · Market Structure Simulation</div>
       <h1>Monopoly <span>vs.</span> Oligopoly<span>.</span></h1>
       <p class="hero-sub">Generic rivals want to sell Daraprim at <strong>$197</strong>. See what happens across <strong>The Situation</strong>, <strong>The Movement</strong>, and <strong>The Result</strong>.</p>
     </div>
@@ -888,7 +887,7 @@ canvas {
       <h2 class="step-title">The Situation: Generic Rivals Enter at $197</h2>
     </div>
     <p class="hero-sub" style="margin-top: 0; max-width: none;">
-      Your $750 monopoly price attracted generic competitors who can supply Daraprim at <strong>$197 per pill</strong>. Under competition law (such as the Competition Act), blocking rivals from getting samples or choking off supply risks abusing a dominant position.
+      Your $750 monopoly price attracted generic competitors who can supply Daraprim at <strong>$197 per pill</strong>. Now you have a strategic choice: open distribution and compete in an oligopoly, or restrict access to protect your monopoly.
     </p>
 
     <div class="situation-grid">
@@ -922,17 +921,17 @@ canvas {
 
     <div class="choice-grid">
       <button type="button" class="choice-card" id="cardComply" onclick="pickStrategy('comply')">
-        <span class="choice-tag tag-mint">Legal · Oligopoly</span>
+        <span class="choice-tag tag-mint">Oligopoly Strategy</span>
         <h3 class="choice-title">Allow Generic Rivals ($197 Benchmark)</h3>
         <p class="choice-desc">Open distribution so generic firms can compete. The market shifts from a single-seller monopoly to an oligopoly anchored near the $197 generic price.</p>
         <div class="choice-mech">MOVEMENT: Kinked Demand Curve &amp; Rival Price Reaction</div>
       </button>
 
       <button type="button" class="choice-card" id="cardMonopoly" onclick="pickStrategy('monopoly')">
-        <span class="choice-tag tag-red">Illegal · Abuse of Dominance</span>
+        <span class="choice-tag tag-red">Monopoly Strategy</span>
         <h3 class="choice-title">Block Generic Rivals ($750 Holdout)</h3>
         <p class="choice-desc">Restrict sample access and enforce closed distribution to keep generics out and hold onto $750 monopoly pricing.</p>
-        <div class="choice-mech">MOVEMENT: Barrier to Entry, Antitrust Action &amp; Fines</div>
+        <div class="choice-mech">MOVEMENT: Barriers to Entry &amp; Closed Distribution</div>
       </button>
     </div>
 
@@ -975,14 +974,14 @@ canvas {
           <div class="metric-sub" id="mRevSub">Price × Quantity sold</div>
         </div>
         <div class="metric-tile">
-          <div class="metric-label">Antitrust Fines</div>
+          <div class="metric-label">Cumulative Penalties</div>
           <div class="metric-val val-red" id="mFines">$0</div>
-          <div class="metric-sub" id="mFinesSub">Cumulative penalties</div>
+          <div class="metric-sub" id="mFinesSub">Total fines &amp; costs</div>
         </div>
         <div class="metric-tile">
           <div class="metric-label">Firm Status</div>
           <div class="metric-val" id="mStatus" style="font-size: 20px;">Active</div>
-          <div class="metric-sub" id="mStatusSub">Legal standing</div>
+          <div class="metric-sub" id="mStatusSub">Operating status</div>
         </div>
       </div>
 
@@ -1033,9 +1032,9 @@ canvas {
 
 <script>
 const KINK_PRICE = 197;
-const KINK_QTY = 28000; // Total market pills at $197 benchmark
+const KINK_QTY = 28000;
 
-let strategy = null;   // 'comply' | 'monopoly'
+let strategy = null;
 let committed = false;
 let year = 1;
 let oligoPrice = KINK_PRICE;
@@ -1096,8 +1095,8 @@ function commitDecision() {
   btn.classList.remove("pulse-cta");
   btn.classList.add("committed");
   btn.innerHTML = strategy === "comply"
-    ? "<span>Movement Locked: Oligopoly ($197 Benchmark)</span><span>✓</span>"
-    : "<span>Movement Locked: Illegal Monopoly ($750 Holdout)</span><span>✓</span>";
+    ? "<span>Movement Locked: Allow Generics ($197)</span><span>✓</span>"
+    : "<span>Movement Locked: Block Generics ($750)</span><span>✓</span>";
 
   const tab3 = document.getElementById("tab3");
   tab3.disabled = false;
@@ -1136,11 +1135,8 @@ function onOligoSlider() {
   drawChart();
 }
 
-// Kinked demand curve for the firm around the $197 generic price point:
-// Above $197: elastic (rivals hold at $197, so firm loses quantity steeply)
-// Below $197: inelastic (rivals match price cuts, so firm gains quantity slowly)
 function firmKinkedQuantity(p) {
-  const kinkFirmQty = 14000; // 50% of 28,000 market pills at $197
+  const kinkFirmQty = 14000;
   if (p >= KINK_PRICE) {
     return Math.max(1200, kinkFirmQty - (p - KINK_PRICE) * 52);
   }
@@ -1148,16 +1144,15 @@ function firmKinkedQuantity(p) {
 }
 
 function getMonopolyYearState(yr) {
-  // Consistent numbers across metrics, explanation, and chart
   switch (yr) {
     case 1:
       return { share: 100.0, price: 750, qty: 24000, revM: 18.00, finesM: 0.00, status: "100% Monopoly", statusClass: "val-mint", event: "Closed distribution blocks $197 generics. Full $18.00M monopoly revenue collected." };
     case 2:
-      return { share: 100.0, price: 750, qty: 24000, revM: 18.00, finesM: 3.20, status: "Investigated", statusClass: "val-blue", event: "Antitrust regulators open an abuse-of-dominance probe ($3.20M legal/compliance cost)." };
+      return { share: 100.0, price: 750, qty: 24000, revM: 18.00, finesM: 3.20, status: "Under Review", statusClass: "val-blue", event: "Formal investigation opens into distribution blocks ($3.20M compliance cost)." };
     case 3:
-      return { share: 92.0, price: 750, qty: 22080, revM: 16.56, finesM: 18.00, status: "Liable in Court", statusClass: "val-red", event: "Court rules exclusionary blocks illegal; $18.00M in cumulative penalties assessed." };
+      return { share: 92.0, price: 750, qty: 22080, revM: 16.56, finesM: 18.00, status: "Sanctioned", statusClass: "val-red", event: "Ruling strikes down sample restrictions; $18.00M in cumulative penalties assessed." };
     case 4:
-      return { share: 35.0, price: 197, qty: 9800, revM: 1.93, finesM: 64.60, status: "Insolvent", statusClass: "val-red", event: "$197 generics enter; price drops toward $197 while $64.60M in fines hits cash flow." };
+      return { share: 35.0, price: 197, qty: 9800, revM: 1.93, finesM: 64.60, status: "Insolvent", statusClass: "val-red", event: "$197 generics enter; price drops toward $197 while $64.60M in penalties hits cash flow." };
     default:
       return { share: 0.0, price: 0, qty: 0, revM: 0.00, finesM: 64.60, status: "BANKRUPT · BANNED", statusClass: "val-red", event: "Year 5: Insolvency and lifetime ban; generics supply the market near $197." };
   }
@@ -1197,7 +1192,7 @@ function updateView() {
     mRev.textContent = "$" + revM.toFixed(2) + "M";
     mRevSub.textContent = "$" + oligoPrice.toFixed(0) + " × " + Math.round(q).toLocaleString("en-US") + " pills";
     mFines.textContent = "$0.00M";
-    mStatus.textContent = "Legal Oligopoly";
+    mStatus.textContent = "Active Oligopoly";
     mStatus.className = "metric-val val-mint";
 
     if (oligoPrice > KINK_PRICE) {
@@ -1208,23 +1203,23 @@ function updateView() {
       explanation.innerHTML = "At <strong>$" + oligoPrice.toFixed(0) + "</strong>, rivals match your cut so they don't lose share. Demand becomes <strong>inelastic</strong> below $197, giving <strong>" + Math.round(q).toLocaleString("en-US") + " pills</strong> but lower revenue (<strong>$" + revM.toFixed(2) + "M</strong>).";
     } else {
       headline.textContent = "At $197 (The Kink): Price Rigidity in an Oligopoly";
-      explanation.innerHTML = "At the <strong>$197</strong> kink, raising price loses buyers to rivals while cutting price triggers retaliation. Your firm holds <strong>50.0%</strong> share (<strong>14,000 pills</strong> = <strong>$2.76M</strong>) legally with <strong>$0</strong> fines.";
+      explanation.innerHTML = "At the <strong>$197</strong> kink, raising price loses buyers to rivals while cutting price triggers retaliation. Your firm holds <strong>50.0%</strong> share (<strong>14,000 pills</strong> = <strong>$2.76M</strong>) with <strong>$0</strong> in penalties.";
     }
 
     if (year < 5) {
       timeBtn.disabled = false;
       timeBtn.textContent = "Advance +1 Year →";
-      yearEvent.textContent = "Generics compete openly near $197; your firm stays compliant with zero antitrust penalties.";
+      yearEvent.textContent = "Generics compete openly near $197; your firm stays active with zero penalties.";
     } else {
       timeBtn.disabled = true;
       timeBtn.textContent = "5-Year Horizon Complete";
-      yearEvent.textContent = "Year 5: Operating sustainably in a competitive oligopoly with $0 in fines.";
+      yearEvent.textContent = "Year 5: Operating sustainably in a competitive oligopoly with $0 in penalties.";
     }
 
-    callout.innerHTML = "<strong>Kinked Demand Takeaway:</strong> Because rivals anchor around <strong>$197</strong>, the demand curve kinks at $197—making prices sticky while keeping you inside competition law.";
+    callout.innerHTML = "<strong>Kinked Demand Takeaway:</strong> Because rivals anchor around <strong>$197</strong>, the demand curve kinks at $197—making prices sticky across the market.";
   } else {
     banner.classList.add("danger-banner");
-    kicker.textContent = "THE RESULT · ABUSE OF DOMINANCE & COLLAPSE";
+    kicker.textContent = "THE RESULT · BARRIERS TO ENTRY & COLLAPSE";
     oligoControls.style.display = "none";
     timeBtn.classList.remove("comply-time");
 
@@ -1240,19 +1235,19 @@ function updateView() {
 
     if (year === 1) {
       headline.textContent = "Year 1: Artificial Barriers Keep 100% Share & $18.00M Revenue";
-      explanation.innerHTML = "Blocking $197 generics creates a legal <strong>barrier to entry</strong>. You collect <strong>$18.00M</strong> in Year 1, but risk antitrust enforcement for abusing dominance.";
+      explanation.innerHTML = "Blocking $197 generics creates a <strong>barrier to entry</strong>. You collect <strong>$18.00M</strong> in Year 1 while keeping rivals out of the market.";
     } else if (year === 2) {
-      headline.textContent = "Year 2: Antitrust Investigation Begins ($3.20M Cost)";
-      explanation.innerHTML = "Regulators investigate your sample and distribution restrictions, adding <strong>$3.20M</strong> in legal and compliance costs.";
+      headline.textContent = "Year 2: Formal Investigation Begins ($3.20M Cost)";
+      explanation.innerHTML = "Investigators examine your sample and distribution restrictions, adding <strong>$3.20M</strong> in compliance and defense costs.";
     } else if (year === 3) {
-      headline.textContent = "Year 3: Court Ruling & $18.00M Cumulative Fines";
-      explanation.innerHTML = "Courts find your anti-competitive blocks unlawful; cumulative fines reach <strong>$18.00M</strong> while market share slips to <strong>92.0%</strong>.";
+      headline.textContent = "Year 3: Ruling & $18.00M Cumulative Penalties";
+      explanation.innerHTML = "Distribution restrictions are struck down; cumulative penalties reach <strong>$18.00M</strong> while market share slips to <strong>92.0%</strong>.";
     } else if (year === 4) {
-      headline.textContent = "Year 4: $197 Generics Enter & $64.60M Fines Hit";
-      explanation.innerHTML = "With barriers broken, rivals price near <strong>$197</strong>, your share drops to <strong>35.0%</strong> (<strong>$1.93M</strong> revenue), and fines reach <strong>$64.60M</strong>.";
+      headline.textContent = "Year 4: $197 Generics Enter & $64.60M Penalties Hit";
+      explanation.innerHTML = "With barriers broken, rivals price near <strong>$197</strong>, your share drops to <strong>35.0%</strong> (<strong>$1.93M</strong> revenue), and penalties reach <strong>$64.60M</strong>.";
     } else {
       headline.textContent = "Year 5: Bankruptcy & Lifetime Ban ($0 Revenue)";
-      explanation.innerHTML = "<strong>$64.60M</strong> in fines forces insolvency and a lifetime industry ban, ending at <strong>$0.00M</strong> revenue while generics serve patients near <strong>$197</strong>.";
+      explanation.innerHTML = "<strong>$64.60M</strong> in penalties forces insolvency and a lifetime industry ban, ending at <strong>$0.00M</strong> revenue while generics serve patients near <strong>$197</strong>.";
     }
 
     yearEvent.textContent = st.event;
@@ -1264,7 +1259,7 @@ function updateView() {
       timeBtn.textContent = "Bankrupt & Permabanned";
     }
 
-    callout.innerHTML = "<strong>Result Chain:</strong> Block $197 Rivals → Antitrust Liability → $64.60M Fines + Generic Entry → 0% Share &amp; Bankruptcy.";
+    callout.innerHTML = "<strong>Result Chain:</strong> Block $197 Rivals → Investigation &amp; Ruling → $64.60M Penalties + Generic Entry → 0% Share &amp; Bankruptcy.";
   }
 }
 
@@ -1307,10 +1302,9 @@ function drawChart() {
 
   if (strategy === "comply") {
     const qTop = firmKinkedQuantity(450);
-    const qKink = firmKinkedQuantity(KINK_PRICE); // 14,000
+    const qKink = firmKinkedQuantity(KINK_PRICE);
     const qBot = firmKinkedQuantity(50);
 
-    // Upper elastic segment ($450 -> $197)
     ctx.strokeStyle = "#93c5fd";
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -1318,7 +1312,6 @@ function drawChart() {
     ctx.lineTo(toX(qKink), toY(KINK_PRICE));
     ctx.stroke();
 
-    // Lower inelastic segment ($197 -> $50)
     ctx.strokeStyle = "#34d399";
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -1326,7 +1319,6 @@ function drawChart() {
     ctx.lineTo(toX(qBot), toY(50));
     ctx.stroke();
 
-    // Kink point at $197
     const kx = toX(qKink), ky = toY(KINK_PRICE);
     ctx.fillStyle = "#ffffff";
     ctx.beginPath(); ctx.arc(kx, ky, 5.5, 0, Math.PI * 2); ctx.fill();
@@ -1334,7 +1326,6 @@ function drawChart() {
     ctx.textAlign = "left";
     ctx.fillText("KINK ($197, 14K)", kx + 10, ky - 8);
 
-    // Current selected price point
     const curQ = firmKinkedQuantity(oligoPrice);
     const sx = toX(curQ), sy = toY(oligoPrice);
     ctx.fillStyle = "#34d399";
@@ -1355,7 +1346,6 @@ function drawChart() {
     }
     ctx.stroke();
 
-    // Mark $197 generic price reference line
     const y197 = toY(KINK_PRICE);
     ctx.save();
     ctx.setLineDash([4, 4]);
@@ -1427,3 +1417,4 @@ window.addEventListener("resize", () => {
 </script>
 </body>
 </html>
+```
