@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0e11">
+<title>Daraprim — Activity 3: Price Discrimination</title>
+<style>
+:root {
+  --bg: #0d0e11;
+  --glass: rgba(255, 255, 255, 0.045);
+  --glass-elevated: rgba(255, 255, 255, 0.08);
+  --glass-inset: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --specular: rgba(255, 255, 255, 0.2);
+  --text: #f5f5f7;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #71717a;
+  --emerald: #10b981;
+  --emerald-soft: rgba(16, 185, 129, 0.15);
+  --emerald-border: rgba(16, 185, 129, 0.45);
+  --mint: #34d399;
+  --red: #f87171;
+  --red-soft: rgba(248, 113, 113, 0.15);
+  --red-border: rgba(248, 113, 113, 0.45);
+  --blue: #93c5fd;
+  --blue-soft: rgba(147, 197, 253, 0.15);
+  --blue-border: rgba(147, 197, 253, 0.45);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 28px 20px 88px;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.09), transparent 55%);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+button, input, a {
+  font: inherit;
+}
+
+main {
+  width: min(900px, 100%);
+  margin: 0 auto;
+}
+
+/* Top Navigation Bar */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background-color: var(--glass);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 0 var(--specular);
+  backdrop-filter: blur(24px);
+}
+
+.stage-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.stage-pill.nav-link {
+  background-color: var(--glass-inset);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.stage-pill.nav-link:hover {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.stage-pill.current {
+  background-color: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  color: var(--mint);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--mint);
+  box-shadow: 0 0 10px var(--mint);
+  animation: pulse 1.8s infinite;
+}
+
+/* Presentation Phase Stepper */
+.phase-stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.phase-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background-color: var(--glass);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.phase-tab:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--text);
+}
+
+.phase-tab.active {
+  background-color: var(--emerald-soft);
+  border-color: var(--emerald-border);
+  color: var(--text);
+  box-shadow: inset 0 1px 0 0 var(--specular);
+}
+
+.phase-tab.completed {
+  background-color: var(--blue-soft);
+  border-color: var(--blue-border);
+  color: var(--blue);
+}
+
+.phase-tab:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.phase-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  background-color: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.phase-tab.active .phase-num {
+  background-color: var(--emerald);
+  color: #041d14;
+}
+
+.phase-tab.completed .phase-num {
+  background-color: var(--blue);
+  color: #071324;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--mint);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(38px, 5.8vw, 54px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+h1 span {
+  color: var(--mint);
+}
+
+.hero-sub {
+  margin: 10px 0 0;
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 560px;
+}
+
+.clinical-emblem {
+  flex: 0 0 auto;
+  width: 112px;
+  height: 112px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.01));
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 0 var(--specular), 0 16px 32px rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clinical-emblem svg {
+  width: 64px;
+  height: 64px;
+}
+
+/* Stage Section Blocks */
+.stage-block {
+  position: relative;
+  margin-bottom: 28px;
+  padding: 32px;
+  border-radius: 28px;
+  background-color: var(--glass);
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 0 var(--specular), 0 24px 48px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(28px) saturate(165%);
+}
+
+.stage-block.active-stage {
+  border-color: var(--emerald-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--specular),
+    0 0 0 1px rgba(16, 185, 129, 0.18),
+    0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+.stage-divider-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: var(--glass-elevated);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mint);
+  margin-bottom: 12px;
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--emerald);
+  color: #041d14;
+  font-size: 16px;
+  font-weight: 800;
+  flex-shrink: 0;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.4);
+}
+
+.step-badge.done {
+  background-color: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  color: var(--mint);
+  box-shadow: none;
+}
+
+.step-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+/* Situation Briefing */
+.situation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.sit-box {
+  padding: 18px;
+  border-radius: 20px;
+  background-color: var(--glass-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.sit-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.sit-val {
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sit-note {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Strategy Cards */
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.choice-card {
+  text-align: left;
+  padding: 24px;
+  border-radius: 22px;
+  background-color: var(--glass-inset);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.choice-card:hover:not(:disabled) {
+  background-color: var(--glass-elevated);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+.choice-card.selected-tier {
+  background-color: var(--emerald-soft);
+  border-color: var(--mint);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.18);
+}
+
+.choice-card.selected-flat {
+  background-color: var(--red-soft);
+  border-color: var(--red);
+  box-shadow: 0 8px 24px rgba(248, 113, 113, 0.18);
+}
+
+.choice-card:disabled:not(.selected-tier):not(.selected-flat) {
+  cursor: default;
+  opacity: 0.42;
+  transform: none;
+}
+
+.choice-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.tag-mint {
+  background-color: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  color: var(--mint);
+}
+
+.tag-red {
+  background-color: var(--red-soft);
+  border: 1px solid var(--red-border);
+  color: var(--red);
+}
+
+.choice-title {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.choice-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.choice-mech {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Primary Action Button */
+.big-cta-wrap {
+  margin-top: 22px;
+}
+
+.primary-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.6);
+  background-color: var(--emerald);
+  color: #041d14;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.45), 0 10px 28px rgba(16, 185, 129, 0.32);
+  transition: all 0.2s ease;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background-color: var(--mint);
+  transform: translateY(-2px);
+}
+
+.primary-btn.pulse-cta {
+  animation: ctaGlow 2s infinite;
+}
+
+.primary-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  animation: none;
+}
+
+.primary-btn.committed {
+  background-color: var(--emerald-soft);
+  border-color: var(--emerald-border);
+  color: var(--mint);
+  box-shadow: none;
+  opacity: 1;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+@keyframes ctaGlow {
+  0%, 100% { box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.45), 0 0 0 0 rgba(52, 211, 153, 0.55); }
+  50% { box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.45), 0 0 0 10px rgba(52, 211, 153, 0); }
+}
+
+/* Stage 3 Result Wrapper */
+.result-stage {
+  display: none;
+}
+
+.result-stage.visible {
+  display: block;
+  animation: fadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.concept-banner {
+  margin-bottom: 22px;
+  padding: 26px 30px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(147, 197, 253, 0.08));
+  border: 1.5px solid var(--emerald-border);
+  box-shadow: inset 0 1px 0 0 var(--specular);
+}
+
+.concept-banner.flat-banner {
+  background: linear-gradient(135deg, rgba(248, 113, 113, 0.16), rgba(248, 113, 113, 0.04));
+  border-color: var(--red-border);
+}
+
+.concept-kicker {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--emerald);
+  color: #041d14;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.flat-banner .concept-kicker {
+  background-color: var(--red);
+  color: #210707;
+}
+
+.concept-headline {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 3.4vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.concept-explanation {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* Metrics */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.metric-tile {
+  padding: 18px 16px;
+  border-radius: 20px;
+  background-color: var(--glass-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.metric-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.metric-val {
+  margin-top: 8px;
+  font-size: clamp(21px, 2.7vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-sub {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.val-mint { color: var(--mint); }
+.val-red { color: var(--red); }
+.val-blue { color: var(--blue); }
+
+/* Tier Breakdown Bars */
+.tier-panel {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background-color: var(--glass-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.tier-row {
+  display: grid;
+  grid-template-columns: 200px 1fr 120px;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tier-row:last-child {
+  border-bottom: none;
+}
+
+.tier-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tier-sub {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.bar-track {
+  height: 14px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tier-price {
+  text-align: right;
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-callout {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background-color: rgba(147, 197, 253, 0.08);
+  border: 1px solid rgba(147, 197, 253, 0.25);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.source-note {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  line-height: 1.5;
+}
+
+.reset-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.reset-btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  color: var(--text);
+  border-color: rgba(255,255,255,0.28);
+}
+
+@media (max-width: 760px) {
+  .phase-stepper { grid-template-columns: 1fr; }
+  .hero { flex-direction: column-reverse; align-items: flex-start; }
+  .clinical-emblem { width: 76px; height: 76px; border-radius: 20px; }
+  .clinical-emblem svg { width: 44px; height: 44px; }
+  .situation-grid { grid-template-columns: 1fr; }
+  .choice-grid { grid-template-columns: 1fr; }
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  .tier-row { grid-template-columns: 1fr auto; }
+  .bar-track { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- Top Navigation -->
+  <nav class="top-nav" aria-label="Activity stages">
+    <div class="stage-pills">
+      <a href="index.html" class="stage-pill nav-link">INTRO</a>
+      <a href="activity1.html" class="stage-pill nav-link">STAGE 1 · PRICING</a>
+      <a href="activity2.html" class="stage-pill nav-link">← STAGE 2 · MARKET STRUCTURE</a>
+      <span class="stage-pill current">
+        <span class="pulse-dot"></span>
+        STAGE 3 · PRICE DISCRIMINATION
+      </span>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-text">
+      <div class="eyebrow">Activity 3 · Third-Degree Price Discrimination</div>
+      <h1>One Pill<span>.</span> Four Prices<span>.</span></h1>
+      <p class="hero-sub">Same exact Daraprim pill—sold to different buyers at wildly different prices. Compare <strong>$750</strong> private list pricing with Turing's real <strong>$0.01/pill ($1 bottle)</strong> safety-net hospital price.</p>
+    </div>
+    <div class="clinical-emblem" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none">
+        <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="rgba(52,211,153,0.45)" stroke-width="1.5" fill="rgba(16,185,129,0.06)"/>
+        <rect x="16" y="20" width="12" height="24" rx="6" stroke="#f87171" stroke-width="2"/>
+        <rect x="36" y="20" width="12" height="24" rx="6" stroke="#34d399" stroke-width="2"/>
+        <line x1="28" y1="32" x2="36" y2="32" stroke="#93c5fd" stroke-width="2"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- 3-Part Presentation Stepper -->
+  <div class="phase-stepper" role="tablist" aria-label="Presentation parts">
+    <button type="button" class="phase-tab active" id="tab1" onclick="scrollToSection('stageSituation')">
+      <span class="phase-num">1</span>
+      <span>The Situation</span>
+    </button>
+    <button type="button" class="phase-tab" id="tab2" onclick="scrollToSection('stageMovement')">
+      <span class="phase-num">2</span>
+      <span>The Movement</span>
+    </button>
+    <button type="button" class="phase-tab" id="tab3" disabled onclick="scrollToSection('stageResult')">
+      <span class="phase-num">3</span>
+      <span>The Result</span>
+    </button>
+  </div>
+
+  <!-- PART 1: THE SITUATION -->
+  <section class="stage-block active-stage" id="stageSituation">
+    <div class="stage-divider-tag">Part 1 · The Situation</div>
+    <div class="step-header">
+      <div class="step-badge" id="badge1">1</div>
+      <h2 class="step-title">The Situation: Same Pill, Different Buyers</h2>
+    </div>
+    <p class="hero-sub" style="margin-top: 0; max-width: none;">
+      Not every hospital or patient can pay <strong>$750 per pill</strong>. Under U.S. safety-net programs (340B) and hospital discounts, Turing charged <strong>drastically different prices</strong> for the exact same 100-pill bottle of Daraprim depending on who was paying.
+    </p>
+
+    <div class="situation-grid">
+      <div class="sit-box">
+        <div class="sit-label">Private Insurers (List Price)</div>
+        <div class="sit-val val-red">$750.00 / pill</div>
+        <div class="sit-note">$75,000 per 100-pill bottle</div>
+      </div>
+      <div class="sit-box">
+        <div class="sit-label">Other Public Programs</div>
+        <div class="sit-val val-blue">$22.16 / pill</div>
+        <div class="sit-note">$2,216.26 per 100-pill bottle</div>
+      </div>
+      <div class="sit-box">
+        <div class="sit-label">Safety-Net Hospitals (340B)</div>
+        <div class="sit-val val-mint">$0.01 / pill</div>
+        <div class="sit-note">$1.00 per 100-pill bottle</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 2: THE MOVEMENT -->
+  <section class="stage-block active-stage" id="stageMovement">
+    <div class="stage-divider-tag">Part 2 · The Movement</div>
+    <div class="step-header">
+      <div class="step-badge" id="badge2">2</div>
+      <h2 class="step-title">The Movement: Choose Your Pricing Model</h2>
+    </div>
+
+    <div class="choice-grid">
+      <button type="button" class="choice-card" id="cardTier" onclick="pickStrategy('tier')">
+        <span class="choice-tag tag-mint">Segmented Pricing</span>
+        <h3 class="choice-title">Price Discriminate by Buyer (Real Turing Model)</h3>
+        <p class="choice-desc">Keep the $750 headline price for private insurers, offer up to 50% off ($375/pill) to standard hospitals, $22.16/pill to select public programs, and $0.01/pill ($1 bottle) to 340B safety-net hospitals.</p>
+        <div class="choice-mech">CONCEPT: Third-Degree Price Discrimination</div>
+      </button>
+
+      <button type="button" class="choice-card" id="cardFlat" onclick="pickStrategy('flat')">
+        <span class="choice-tag tag-red">Single Price</span>
+        <h3 class="choice-title">Charge One Flat Price ($750 to Everyone)</h3>
+        <p class="choice-desc">Refuse rebates and safety-net discounts. Every hospital, insurer, and uninsured clinic pays the exact same $750 per pill ($75,000 per bottle).</p>
+        <div class="choice-mech">CONCEPT: Uniform Monopoly Pricing &amp; Lost Volume</div>
+      </button>
+    </div>
+
+    <div class="big-cta-wrap">
+      <button type="button" class="primary-btn" id="lockBtn" disabled onclick="commitDecision()">
+        <span>2. Lock Movement &amp; Reveal The Result</span>
+        <span>→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PART 3: THE RESULT -->
+  <div id="stageResult" class="result-stage">
+    <section class="stage-block active-stage">
+      <div class="stage-divider-tag">Part 3 · The Result</div>
+      <div class="step-header">
+        <div class="step-badge done" id="badge3">3</div>
+        <h2 class="step-title">The Result: Real Prices, Access &amp; Surplus</h2>
+      </div>
+
+      <div class="concept-banner" id="conceptBanner">
+        <span class="concept-kicker" id="conceptKicker">OUTCOME</span>
+        <h3 class="concept-headline" id="conceptHeadline"></h3>
+        <p class="concept-explanation" id="conceptExplanation"></p>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-tile">
+          <div class="metric-label">Poor Hospital Price</div>
+          <div class="metric-val val-mint" id="mPoorPill">$0.01</div>
+          <div class="metric-sub" id="mPoorBottle">$1.00 / 100-pill bottle</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label">Private List Price</div>
+          <div class="metric-val val-red" id="mPrivPill">$750.00</div>
+          <div class="metric-sub">$75,000 / 100-pill bottle</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label">Price Ratio</div>
+          <div class="metric-val val-blue" id="mRatio">75,000×</div>
+          <div class="metric-sub" id="mRatioSub">Private vs. 340B hospital</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label">Patient Access</div>
+          <div class="metric-val val-mint" id="mAccess">High</div>
+          <div class="metric-sub" id="mAccessSub">Low-income clinics served</div>
+        </div>
+      </div>
+
+      <!-- Visual Price Tier Breakdown -->
+      <div class="tier-panel" id="tierPanel"></div>
+
+      <div class="chart-callout" id="chartCallout"></div>
+
+      <div class="source-note">
+        <strong>Real-World Figures:</strong> In 2015–2016 public reporting and U.S. House Oversight testimony, Turing's Daraprim list price was <strong>$750/pill ($75,000/bottle)</strong>, eligible <strong>340B safety-net/public health hospitals</strong> paid <strong>"penny pricing" of $0.01/pill ($1/bottle)</strong>, select reduced-price programs paid <strong>$22.16/pill ($2,216.26/bottle)</strong>, and in November 2015 Turing announced hospital discounts of <strong>up to 50% ($375/pill)</strong> while keeping the $750 list price.
+      </div>
+
+      <div class="reset-wrap">
+        <button type="button" class="reset-btn" onclick="resetActivity()">↺ Reset &amp; Compare Both Models</button>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<script>
+let strategy = null;
+let committed = false;
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function setStepper(activePhase) {
+  ["tab1", "tab2", "tab3"].forEach((id, idx) => {
+    const tab = document.getElementById(id);
+    const phaseNum = idx + 1;
+    tab.classList.toggle("active", phaseNum === activePhase);
+    if (committed && phaseNum < activePhase) {
+      tab.classList.add("completed");
+    } else if (!committed) {
+      tab.classList.remove("completed");
+    }
+  });
+}
+
+function pickStrategy(choice) {
+  if (committed) return;
+  strategy = choice;
+  setStepper(2);
+
+  document.getElementById("cardTier").classList.toggle("selected-tier", choice === "tier");
+  document.getElementById("cardFlat").classList.toggle("selected-flat", choice === "flat");
+
+  const btn = document.getElementById("lockBtn");
+  btn.disabled = false;
+  btn.classList.add("pulse-cta");
+  btn.innerHTML = choice === "tier"
+    ? "<span>2. Lock Segmented Pricing (Real Turing Model) → See Result</span><span>→</span>"
+    : "<span>2. Lock Single Flat Price ($750) → See Result</span><span>→</span>";
+}
+
+function commitDecision() {
+  if (!strategy || committed) return;
+  committed = true;
+
+  document.getElementById("cardTier").disabled = true;
+  document.getElementById("cardFlat").disabled = true;
+
+  const badge2 = document.getElementById("badge2");
+  badge2.textContent = "✓";
+  badge2.classList.add("done");
+
+  const btn = document.getElementById("lockBtn");
+  btn.disabled = true;
+  btn.classList.remove("pulse-cta");
+  btn.classList.add("committed");
+  btn.innerHTML = strategy === "tier"
+    ? "<span>Movement Locked: Third-Degree Price Discrimination</span><span>✓</span>"
+    : "<span>Movement Locked: Single Flat Price ($750)</span><span>✓</span>";
+
+  const tab3 = document.getElementById("tab3");
+  tab3.disabled = false;
+  setStepper(3);
+
+  const resultEl = document.getElementById("stageResult");
+  resultEl.classList.add("visible");
+
+  updateView();
+  requestAnimationFrame(() => {
+    resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
+function updateView() {
+  const banner = document.getElementById("conceptBanner");
+  const kicker = document.getElementById("conceptKicker");
+  const headline = document.getElementById("conceptHeadline");
+  const explanation = document.getElementById("conceptExplanation");
+  const mPoorPill = document.getElementById("mPoorPill");
+  const mPoorBottle = document.getElementById("mPoorBottle");
+  const mRatio = document.getElementById("mRatio");
+  const mRatioSub = document.getElementById("mRatioSub");
+  const mAccess = document.getElementById("mAccess");
+  const mAccessSub = document.getElementById("mAccessSub");
+  const tierPanel = document.getElementById("tierPanel");
+  const callout = document.getElementById("chartCallout");
+
+  if (strategy === "tier") {
+    banner.classList.remove("flat-banner");
+    kicker.textContent = "THE RESULT · THIRD-DEGREE PRICE DISCRIMINATION";
+    headline.textContent = "Private Insurers Paid $750/Pill While Safety-Net Hospitals Paid $0.01/Pill";
+    explanation.innerHTML =
+      "Turing charged the <strong>exact same pill</strong> at completely different prices based on each buyer's ability to pay. Eligible safety-net hospitals paid <strong>$1.00 per 100-pill bottle ($0.01 per pill)</strong>, while private insurers faced the <strong>$750.00/pill ($75,000 bottle)</strong> list price—a <strong>75,000×</strong> spread.";
+
+    mPoorPill.textContent = "$0.01";
+    mPoorPill.className = "metric-val val-mint";
+    mPoorBottle.textContent = "$1.00 / 100-pill bottle";
+    mRatio.textContent = "75,000×";
+    mRatioSub.textContent = "$750 vs. $0.01 per pill";
+    mAccess.textContent = "Segmented";
+    mAccess.className = "metric-val val-mint";
+    mAccessSub.textContent = "340B hospitals protected";
+
+    tierPanel.innerHTML = `
+      <div class="tier-row">
+        <div>
+          <div class="tier-name">Private Insurers (List Price)</div>
+          <div class="tier-sub">$75,000 per 100-pill bottle</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--red);"></div></div>
+        <div class="tier-price val-red">$750.00 / pill</div>
+      </div>
+      <div class="tier-row">
+        <div>
+          <div class="tier-name">Hospital Discount (Up to 50%)</div>
+          <div class="tier-sub">$37,500 per 100-pill bottle (Nov 2015)</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width: 50%; background: var(--blue);"></div></div>
+        <div class="tier-price val-blue">$375.00 / pill</div>
+      </div>
+      <div class="tier-row">
+        <div>
+          <div class="tier-name">Reduced-Price Programs</div>
+          <div class="tier-sub">$2,216.26 per 100-pill bottle</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width: 6%; background: var(--blue);"></div></div>
+        <div class="tier-price val-blue">$22.16 / pill</div>
+      </div>
+      <div class="tier-row">
+        <div>
+          <div class="tier-name">340B Safety-Net Hospitals</div>
+          <div class="tier-sub">$1.00 per 100-pill bottle (penny pricing)</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width: 1.5%; background: var(--mint);"></div></div>
+        <div class="tier-price val-mint">$0.01 / pill</div>
+      </div>
+    `;
+
+    callout.innerHTML = "<strong>Economics Takeaway:</strong> Separating buyers by willingness to pay lets a monopolist keep <strong>$750</strong> from insurers (capturing consumer surplus) while keeping low-income 340B hospitals supplied at <strong>$0.01/pill</strong>.";
+  } else {
+    banner.classList.add("flat-banner");
+    kicker.textContent = "THE RESULT · UNIFORM PRICING (NO DISCOUNTS)";
+    headline.textContent = "One Flat $750 Price Locks Out Low-Budget Hospitals Completely";
+    explanation.innerHTML =
+      "Without tiered pricing, every hospital pays <strong>$750.00/pill ($75,000/bottle)</strong>. Public and safety-net clinics can't absorb that bill, creating massive <strong>deadweight loss</strong>—patients who could be treated for pennies go untreated.";
+
+    mPoorPill.textContent = "$750.00";
+    mPoorPill.className = "metric-val val-red";
+    mPoorBottle.textContent = "$75,000 / 100-pill bottle";
+    mRatio.textContent = "1×";
+    mRatioSub.textContent = "Everyone pays list price";
+    mAccess.textContent = "Severely Cut";
+    mAccess.className = "metric-val val-red";
+    mAccessSub.textContent = "Poor clinics priced out";
+
+    tierPanel.innerHTML = `
+      <div class="tier-row">
+        <div>
+          <div class="tier-name">Private Insurers</div>
+          <div class="tier-sub">$75,000 per 100-pill bottle</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--red);"></div></div>
+        <div class="tier-price val-red">$750.00 / pill</div>
+      </div>
+      <div class="tier-row">
+        <div>
+          <div class="tier-name">Standard Hospitals</div>
+          <div class="tier-sub">$75,000 per 100-pill bottle</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--red);"></div></div>
+        <div class="tier-price val-red">$750.00 / pill</div>
+      </div>
+      <div class="tier-row">
+        <div>
+          <div class="tier-name">Reduced-Price Programs</div>
+          <div class="tier-sub">$75,000 per 100-pill bottle</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--red);"></div></div>
+        <div class="tier-price val-red">$750.00 / pill</div>
+      </div>
+      <div class="tier-row">
+        <div>
+          <div class="tier-name">340B Safety-Net Hospitals</div>
+          <div class="tier-sub">$75,000 per 100-pill bottle</div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width: 100%; background: var(--red);"></div></div>
+        <div class="tier-price val-red">$750.00 / pill</div>
+      </div>
+    `;
+
+    callout.innerHTML = "<strong>Economics Takeaway:</strong> Charging one flat monopoly price maximizes simplicity, but forces lower-income buyers out of the market and increases <strong>deadweight loss</strong>.";
+  }
+}
+
+function resetActivity() {
+  strategy = null;
+  committed = false;
+
+  const badge2 = document.getElementById("badge2");
+  badge2.textContent = "2";
+  badge2.classList.remove("done");
+
+  const cardT = document.getElementById("cardTier");
+  const cardF = document.getElementById("cardFlat");
+  cardT.disabled = false;
+  cardF.disabled = false;
+  cardT.classList.remove("selected-tier");
+  cardF.classList.remove("selected-flat");
+
+  const lockBtn = document.getElementById("lockBtn");
+  lockBtn.disabled = true;
+  lockBtn.classList.remove("pulse-cta", "committed");
+  lockBtn.innerHTML = "<span>2. Lock Movement &amp; Reveal The Result</span><span>→</span>";
+
+  document.getElementById("tab3").disabled = true;
+  setStepper(1);
+
+  document.getElementById("stageResult").classList.remove("visible");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
